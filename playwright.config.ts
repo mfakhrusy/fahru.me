@@ -9,9 +9,12 @@ export default defineConfig<{ terminalVariant: TerminalVariant }>({
   timeout: 60_000,
   expect: { timeout: 15_000 },
   // The dev server compiles modules on demand, so keep parallelism modest.
-  workers: process.env.CI ? 1 : 3,
+  workers: process.env.CI ? 2 : 3,
   retries: process.env.CI ? 1 : 0,
-  reporter: process.env.CI ? "github" : [["list"], ["html", { open: "never" }]],
+  // CI: inline GitHub annotations + an HTML report uploaded on failure
+  reporter: process.env.CI
+    ? [["github"], ["html", { open: "never" }]]
+    : [["list"], ["html", { open: "never" }]],
   use: {
     baseURL: BASE_URL,
     actionTimeout: 20_000,

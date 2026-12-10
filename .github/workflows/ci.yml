@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, format, typecheck, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build:cloudflare
+
+  e2e:
+    name: E2E (production build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - run: npm run build:cloudflare
+
+      # Serve the built Worker locally, exactly as it would run on Cloudflare
+      - name: Start production server
+        run: |
+          npx wrangler dev -c dist/fahru_dot_me/wrangler.json --port 8789 > wrangler.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf -o /dev/null http://localhost:8789/boot-up && exit 0
+            sleep 1
+          done
+          echo "server did not start"; cat wrangler.log; exit 1
+
+      - name: Run Playwright
+        run: npm run test:e2e
+        env:
+          E2E_BASE_URL: http://localhost:8789
+
+      - name: Upload report and server log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+            wrangler.log
+          retention-days: 14

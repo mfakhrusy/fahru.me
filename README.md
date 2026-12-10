@@ -1,5 +1,7 @@
 https://linux.fahru.me site repository.
 
+[![CI](https://github.com/mfakhrusy/fahru.me/actions/workflows/ci.yml/badge.svg)](https://github.com/mfakhrusy/fahru.me/actions/workflows/ci.yml)
+
 ## Feature flags
 
 - `?terminal=next` switches to the experimental React terminal (no xterm.js);
@@ -24,3 +26,7 @@ E2E_BASE_URL=http://localhost:8789 npm run test:e2e
 ```
 
 Any uncaught exception or `console.error` fails a test (see `e2e/fixtures.ts`).
+
+CI (`.github/workflows/ci.yml`) runs `npm run check`, the Cloudflare build,
+and the full e2e suite against the production build on every push to `main`
+and on pull requests.
