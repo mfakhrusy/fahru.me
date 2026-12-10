@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vinext dev --port 3090",
-    "build": "vinext build",
+    "dev": "vite dev --port 3090",
+    "build": "vite build",
     "build:cloudflare": "vite build --app",
     "start": "vinext start",
     "pretty": "prettier --write .",
