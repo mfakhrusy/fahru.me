@@ -28,7 +28,16 @@ const SINGLE_INSTANCE_DEPS = [
 ];
 
 export default defineConfig({
-  plugins: [vinext(), cloudflare()],
+  plugins: [
+    vinext({
+      nextConfig: {
+        redirects: async () => [
+          { source: "/", destination: "/boot-up", permanent: true },
+        ],
+      },
+    }),
+    cloudflare(),
+  ],
   environments: {
     fahru_dot_me: {
       optimizeDeps: { include: CJS_DEPS, exclude: SINGLE_INSTANCE_DEPS },
