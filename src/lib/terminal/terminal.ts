@@ -1,6 +1,6 @@
+import type { Terminal as Terminal_ } from "@xterm/xterm";
 import { NextRouter } from "next/router";
 import { isMobileOnly } from "react-device-detect";
-import { Terminal as Terminal_ } from "xterm";
 
 export type TerminalCommand =
   | "help"

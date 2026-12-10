@@ -17,8 +17,6 @@ const CJS_DEPS = [
   "react-device-detect",
   "react-fast-compare",
   "react-is",
-  "xterm",
-  "xterm-addon-fit",
 ];
 
 // Don't pre-bundle these in dev: the pre-bundled @chakra-ui/react barrel carries
