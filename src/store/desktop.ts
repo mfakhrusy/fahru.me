@@ -1,5 +1,5 @@
-import { createSlice } from "@reduxjs/toolkit";
-import { App } from "@/lib/apps/apps";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import type { App } from "@/lib/apps/apps";
 
 export type ModalState = "noModal" | "shutdownModal" | "rebootModal";
 
@@ -8,89 +8,40 @@ type State = {
   focusedDesktopApp: App;
   modal: ModalState;
   isActiveAppFullScreen: boolean;
-  isTimeWidgetActive: boolean;
   currentTime: string; // ISO String
 };
 
-export type SetActiveDesktopAppAction = {
-  type: string;
-  payload: App;
+export type SetActiveDesktopAppAction = PayloadAction<App>;
+export type SetFocusedDesktopAppAction = PayloadAction<App>;
+export type SetModalAction = PayloadAction<ModalState>;
+export type SetActiveAppFullScreen = PayloadAction<boolean>;
+export type SetCurrentTime = PayloadAction<string>;
+
+const initialState: State = {
+  activeDesktopApp: "DesktopMainView",
+  focusedDesktopApp: "DesktopMainView",
+  modal: "noModal",
+  isActiveAppFullScreen: false,
+  currentTime: new Date().toISOString(),
 };
 
-export type SetFocusedDesktopAppAction = {
-  type: string;
-  payload: App;
-};
-
-export type EnableAppMenuAction = {
-  type: string;
-  payload: App;
-};
-
-export type SetModalAction = {
-  type: string;
-  payload: ModalState;
-};
-
-export type SetActiveAppFullScreen = {
-  type: string;
-  payload: boolean;
-};
-
-export type SetCurrentTime = {
-  type: string;
-  payload: string;
-};
-
-export type SetTimeWidgetActive = {
-  type: string;
-  payload: boolean;
-};
-
-type Action = {
-  setActiveDesktopApp: (
-    state: State,
-    action: SetActiveDesktopAppAction,
-  ) => void;
-  setFocusedDesktopApp: (
-    state: State,
-    action: SetFocusedDesktopAppAction,
-  ) => void;
-  setModal: (state: State, action: SetModalAction) => void;
-  setActiveAppFullScreen: (
-    state: State,
-    action: SetActiveAppFullScreen,
-  ) => void;
-  setCurrentTime: (state: State, action: SetCurrentTime) => void;
-};
-
-const desktopSlice = createSlice<State, Action, "desktop">({
+const desktopSlice = createSlice({
   name: "desktop",
-  initialState: {
-    activeDesktopApp: "DesktopMainView",
-    focusedDesktopApp: "DesktopMainView",
-    modal: "noModal",
-    isActiveAppFullScreen: false,
-    currentTime: new Date().toISOString(),
-    isTimeWidgetActive: false,
-  },
+  initialState,
   reducers: {
-    setActiveDesktopApp: (state: State, action: SetActiveDesktopAppAction) => {
+    setActiveDesktopApp: (state, action: SetActiveDesktopAppAction) => {
       state.activeDesktopApp = action.payload;
     },
-    setFocusedDesktopApp: (
-      state: State,
-      action: SetFocusedDesktopAppAction,
-    ) => {
+    setFocusedDesktopApp: (state, action: SetFocusedDesktopAppAction) => {
       state.focusedDesktopApp = action.payload;
     },
-    setModal: (state: State, action: SetModalAction) => {
+    setModal: (state, action: SetModalAction) => {
       state.modal = action.payload;
     },
-    setActiveAppFullScreen: (state: State, action: SetActiveAppFullScreen) => {
+    setActiveAppFullScreen: (state, action: SetActiveAppFullScreen) => {
       state.isActiveAppFullScreen = action.payload;
     },
-    setCurrentTime: (state: State, action: SetCurrentTime) => {
+    setCurrentTime: (state, action: SetCurrentTime) => {
       state.currentTime = action.payload;
     },
   },

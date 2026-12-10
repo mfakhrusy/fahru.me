@@ -239,6 +239,8 @@ test("shutdown dialog: cancel, then confirm runs shutdown", async ({
   await expect(
     dialog.getByText("Are you sure you want to shutdown the system?"),
   ).toBeVisible();
+  // the least destructive action gets initial focus (SystemModal cancelRef)
+  await expect(dialog.getByRole("button", { name: "Cancel" })).toBeFocused();
   await dialog.getByRole("button", { name: "Cancel" }).click();
   await expect(dialog).toHaveCount(0);
 

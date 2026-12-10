@@ -1,25 +1,20 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 type State = {
   serverReachable: boolean;
 };
 
-export type SetServerReachableAction = {
-  type: string;
-  payload: boolean;
+export type SetServerReachableAction = PayloadAction<boolean>;
+
+const initialState: State = {
+  serverReachable: true,
 };
 
-type Action = {
-  setServerReachable: (state: State, action: SetServerReachableAction) => void;
-};
-
-const connectionSlice = createSlice<State, Action, "connection">({
+const connectionSlice = createSlice({
   name: "connection",
-  initialState: {
-    serverReachable: true,
-  },
+  initialState,
   reducers: {
-    setServerReachable: (state: State, action: SetServerReachableAction) => {
+    setServerReachable: (state, action: SetServerReachableAction) => {
       state.serverReachable = action.payload;
     },
   },

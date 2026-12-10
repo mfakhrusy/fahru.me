@@ -26,7 +26,7 @@ export function SystemModal({
   confirmButtonLabel,
   onClickConfirm,
 }: Props) {
-  const cancelRef = useRef();
+  const cancelRef = useRef<HTMLButtonElement>(null);
 
   return (
     <AlertDialog

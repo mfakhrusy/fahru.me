@@ -1,4 +1,4 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 type TaskbarMenu = "AppMenu" | "TimeWidget" | "WifiIcon";
 
@@ -6,22 +6,18 @@ export type TaskbarState = {
   taskbarMenu?: TaskbarMenu;
 };
 
-export type SetTaskbarMenuAction = {
-  type: string;
-  payload: TaskbarMenu;
+/** Omit the payload (`setTaskbarMenu()`) to close any open taskbar menu. */
+export type SetTaskbarMenuAction = PayloadAction<TaskbarMenu | undefined>;
+
+const initialState: TaskbarState = {
+  taskbarMenu: undefined,
 };
 
-type Action = {
-  setTaskbarMenu: (state: TaskbarState, action: SetTaskbarMenuAction) => void;
-};
-
-const taskbarSlice = createSlice<TaskbarState, Action, "taskbar">({
+const taskbarSlice = createSlice({
   name: "taskbar",
-  initialState: {
-    taskbarMenu: undefined,
-  },
+  initialState,
   reducers: {
-    setTaskbarMenu: (state: TaskbarState, action: SetTaskbarMenuAction) => {
+    setTaskbarMenu: (state, action: SetTaskbarMenuAction) => {
       state.taskbarMenu = action.payload;
     },
   },
