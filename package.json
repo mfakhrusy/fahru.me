@@ -16,9 +16,6 @@
     "check": "npm run lint && npm run format:check && npm run typecheck",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
-    "dev:next": "next dev -p 3090",
-    "build:next": "next build",
-    "start:next": "next start",
     "preview": "vite build --app && wrangler deploy --dry-run",
     "deploy": "vite build --app && wrangler deploy",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
@@ -33,7 +30,6 @@
     "@xterm/xterm": "^6.0.0",
     "date-fns": "^4.4.0",
     "framer-motion": "^12.40.0",
-    "next": "^16.2.7",
     "react": "^19.2.7",
     "react-calendar": "^6.0.1",
     "react-device-detect": "^2.2.3",
