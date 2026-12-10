@@ -290,6 +290,29 @@ test("contacts: all links render", async ({ page }) => {
   await expect(page.locator(".react-markdown a")).toHaveCount(6);
 });
 
+test("about site: <ExternalLinkIcon /> in markdown renders as an icon", async ({
+  page,
+}) => {
+  await openApp(page, "About Site");
+  await expect(page.locator(".react-markdown svg.chakra-icon")).toHaveCount(3);
+  await expect(page.locator(".react-markdown externallinkicon")).toHaveCount(0);
+});
+
+test("clicking an SVG while an icon is focused unfocuses it without errors", async ({
+  page,
+}) => {
+  const icon = desktopIcon(page, "About Me");
+  await icon.click();
+  await expect(icon).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  // the info button's icon is an <svg>, whose className is not a string
+  await page
+    .getByRole("button", { name: "button" })
+    .last()
+    .locator("svg")
+    .click();
+  await expect(icon).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+});
+
 test("reloading /desktop keeps working", async ({ page }) => {
   await page.reload();
   await expect(page.getByText("Applications", { exact: true })).toBeVisible();
