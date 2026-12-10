@@ -1,4 +1,8 @@
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import {
+  createAsyncThunk,
+  createSlice,
+  type PayloadAction,
+} from "@reduxjs/toolkit";
 
 type GuestbookEntry = {
   name: string;
@@ -23,10 +27,8 @@ type GuestbookState = {
   pendingGuestbookEntrySubmission: LocalGuestbookEntry | null;
 };
 
-type ActionSetupPendingGuestbookEntrySubmission = {
-  type: "guestbook/setupPendingGuestbookEntrySubmission";
-  payload: LocalGuestbookEntry;
-};
+type ActionSetupPendingGuestbookEntrySubmission =
+  PayloadAction<LocalGuestbookEntry>;
 
 // Async thunk to fetch guestbook entries
 export const fetchGuestbook = createAsyncThunk(

@@ -10,7 +10,7 @@ import {
   Text,
   Textarea,
 } from "@chakra-ui/react";
-import { useCallback, useEffect } from "react";
+import { type FormEvent, useCallback, useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
 import { AppLayout } from "@/components/desktop/apps/layout/AppLayout";
@@ -36,9 +36,9 @@ export const AppGuestBook = () => {
   }, [dispatch]);
 
   const handleSubmit = useCallback(
-    (event) => {
+    (event: FormEvent<HTMLFormElement>) => {
       event.preventDefault();
-      const formData = new FormData(event.target);
+      const formData = new FormData(event.currentTarget);
       const data = {
         name: formData.get("name"),
         website: formData.get("website"),

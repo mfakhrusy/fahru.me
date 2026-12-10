@@ -1,7 +1,7 @@
 import { Flex, Text } from "@chakra-ui/react";
 import styled from "@emotion/styled";
 import { motion } from "framer-motion";
-import { MutableRefObject } from "react";
+import type { RefObject } from "react";
 import className from "@/lib/className";
 
 type ContainerProps = {
@@ -20,7 +20,7 @@ const Container = styled(motion.div)<ContainerProps>`
 
 type Props = {
   iconName: string;
-  dragConstraintRef?: MutableRefObject<HTMLDivElement>;
+  dragConstraintRef?: RefObject<HTMLDivElement | null>;
   onClick?: () => void;
   onDoubleClick?: () => void;
   isFocused?: boolean;

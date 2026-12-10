@@ -19,7 +19,7 @@ const Container = styled(Box)`
   }
 `;
 
-const checkIfArrowKey = (str) => {
+const checkIfArrowKey = (str: string) => {
   const arrowKeys = ["\u001b[A", "\u001b[B", "\u001b[C", "\u001b[D"];
 
   return arrowKeys.includes(str);

@@ -14,7 +14,7 @@ function isTouchDevice() {
   if (typeof window === "undefined") return false;
 
   const prefixes = " -webkit- -mox- -o- -ms- ".split(" ");
-  function mq(query) {
+  function mq(query: string) {
     return typeof window !== "undefined" && window.matchMedia(query).matches;
   }
 

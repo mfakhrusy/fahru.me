@@ -1,4 +1,6 @@
-import React, { createContext } from "react";
+import { createContext, type RefObject } from "react";
 
-export const DragContext =
-  createContext<React.MutableRefObject<HTMLDivElement>>(null);
+/** Ref to the desktop drag area that icons and windows are constrained to. */
+export const DragContext = createContext<RefObject<HTMLDivElement | null>>({
+  current: null,
+});

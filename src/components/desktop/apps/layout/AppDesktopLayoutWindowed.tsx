@@ -2,7 +2,7 @@ import type { BackgroundProps } from "@chakra-ui/react";
 import styled from "@emotion/styled";
 import { motion, useDragControls } from "framer-motion";
 import {
-  type MutableRefObject,
+  type RefObject,
   type PropsWithChildren,
   useCallback,
   useContext,
@@ -32,7 +32,7 @@ const Container = styled(motion.div)`
 `;
 
 type AppDesktopLayoutWindowedProps = {
-  dragConstraintRef?: MutableRefObject<HTMLDivElement>;
+  dragConstraintRef?: RefObject<HTMLDivElement | null>;
   title: string;
   bgColor?: BackgroundProps["bgColor"];
   onClose: () => void;

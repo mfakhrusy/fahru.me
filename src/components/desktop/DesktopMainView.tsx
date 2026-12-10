@@ -96,7 +96,7 @@ export function DesktopMainView() {
   );
 
   const handleClick = useCallback(
-    (e) => {
+    (e: React.MouseEvent) => {
       setContextMenuPosition(undefined);
       unfocusApp(e);
       if (taskbarMenu !== undefined) {
