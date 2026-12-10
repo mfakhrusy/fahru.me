@@ -5,6 +5,8 @@ import {
   expectTerminal,
   PROMPT,
   runCommand,
+  terminalSurface,
+  terminalOutput,
   test,
 } from "./fixtures";
 
@@ -19,9 +21,9 @@ test("home terminal works and startx opens the touch desktop", async ({
   page,
 }) => {
   await page.goto("/home");
-  await expect(page.locator(".xterm-rows")).toBeVisible({ timeout: 20_000 });
+  await expect(terminalOutput(page)).toBeVisible({ timeout: 20_000 });
   await expectTerminal(page, PROMPT);
-  await page.locator(".xterm").tap();
+  await terminalSurface(page).tap();
   await runCommand(page, "help");
   await expectTerminal(page, /Available commands/);
   await runCommand(page, "startx");
@@ -45,7 +47,7 @@ for (const [icon, , content] of APPS) {
     if (content) {
       await expect(dialog.getByText(content).first()).toBeVisible();
     } else {
-      await expect(dialog.locator(".xterm-rows")).toBeVisible();
+      await expect(terminalOutput(dialog)).toBeVisible();
     }
     await dialog.locator("svg").first().tap();
     await expect(dialog).toHaveCount(0);

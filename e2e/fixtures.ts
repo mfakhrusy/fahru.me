@@ -7,11 +7,30 @@ import {
 
 type ErrorLog = { errors: string[]; allow: (pattern: RegExp) => void };
 
+export type TerminalVariant = "classic" | "next";
+
 /**
  * Fails any test that logs a console error or throws an uncaught exception.
  * A test that expects a specific error can call `errorLog.allow(/pattern/)`.
  */
-export const test = base.extend<{ errorLog: ErrorLog }>({
+export const test = base.extend<{
+  errorLog: ErrorLog;
+  terminalVariant: TerminalVariant;
+}>({
+  /** Which terminal to test; set per project in playwright.config.ts. */
+  terminalVariant: ["classic", { option: true }],
+
+  // Apply the terminal flag before any page script runs (same storage key the
+  // app uses for `?terminal=...`, see src/lib/featureFlags.ts).
+  // (the callback is named `provide`, not `use`, so React hook lint rules
+  // don't mistake it for React's `use()`)
+  page: async ({ page, terminalVariant }, provide) => {
+    await page.addInitScript((variant) => {
+      localStorage.setItem("flag:terminal", variant);
+    }, terminalVariant);
+    await provide(page);
+  },
+
   errorLog: [
     async ({ page }, use, testInfo) => {
       const errors: string[] = [];
@@ -59,9 +78,19 @@ export const APPS: Array<[string, string, string | null]> = [
   ["To-Dos", "Todo", "List of things that I want to implement"],
 ];
 
-/** xterm's rendered text (DOM renderer), with non-breaking spaces normalised. */
+/** The terminal's output area: xterm's DOM rows, or the React terminal's log. */
+export function terminalOutput(scope: Page | Locator) {
+  return scope.locator(".xterm-rows, [data-terminal-output]").last();
+}
+
+/** Click target that focuses either terminal's keyboard input. */
+export function terminalSurface(scope: Page | Locator) {
+  return scope.locator(".xterm, [data-terminal]").last();
+}
+
+/** Terminal text with non-breaking spaces normalised. */
 export async function terminalText(page: Page) {
-  const text = await page.locator(".xterm-rows").last().innerText();
+  const text = await terminalOutput(page).innerText();
   return text.replace(/\u00a0/g, " ");
 }
 

@@ -10,6 +10,7 @@ import {
   openAppMenu,
   PROMPT,
   runCommand,
+  terminalSurface,
   test,
   titleBar,
 } from "./fixtures";
@@ -267,7 +268,7 @@ test("reboot dialog: confirm reboots to /boot-up", async ({ page }) => {
 test("terminal app: startx is a no-op, reboot works", async ({ page }) => {
   await openApp(page, "Terminal");
   await expectTerminal(page, PROMPT);
-  await page.locator(".xterm").last().click();
+  await terminalSurface(page).click();
   await runCommand(page, "help");
   await expectTerminal(page, /Available commands/);
   await runCommand(page, "startx");

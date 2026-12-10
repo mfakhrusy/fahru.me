@@ -1,10 +1,16 @@
 https://linux.fahru.me site repository.
 
+## Feature flags
+
+- `?terminal=next` switches to the experimental React terminal (no xterm.js);
+  `?terminal=classic` switches back. The choice is remembered in
+  `localStorage` (`flag:terminal`). See `src/lib/featureFlags.ts`.
+
 ## End-to-end tests
 
 Playwright tests live in `e2e/` and cover the boot/home terminal, the desktop
 (apps, windows, taskbar, menus, shutdown/reboot) and the touch layout
-(iPhone 13 emulation).
+(iPhone 13 emulation), each run against both terminal variants.
 
 ```sh
 npx playwright install chromium   # once

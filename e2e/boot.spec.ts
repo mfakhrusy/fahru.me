@@ -4,6 +4,7 @@ import {
   PROMPT,
   runCommand,
   terminalText,
+  terminalOutput,
   test,
 } from "./fixtures";
 
@@ -27,7 +28,7 @@ test.describe("home terminal", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/home");
     await expect(page.getByText("Hello, my name is Fahru")).toBeVisible();
-    await expect(page.locator(".xterm-rows")).toBeVisible({ timeout: 20_000 });
+    await expect(terminalOutput(page)).toBeVisible({ timeout: 20_000 });
     await expectTerminal(page, /type 'help'/);
     await expectTerminal(page, PROMPT);
   });

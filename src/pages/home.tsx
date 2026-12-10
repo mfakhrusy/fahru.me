@@ -6,11 +6,13 @@ import { ASCIITitle } from "@/components/shared/ASCIITitle";
 import { BlackTerminalPage } from "@/components/shared/BlackTerminalPage";
 import { MultilineTypewriter } from "@/components/shared/MultilineTypewriter";
 import { Terminal } from "@/components/shared/Terminal";
+import { useTerminalVariant } from "@/lib/featureFlags";
 
 type State = "intro" | "interactive";
 
 function HomeScreen() {
   const [state, setState] = useState<State>("intro");
+  const terminalVariant = useTerminalVariant();
 
   const intro = useMemo(
     () => (
@@ -33,7 +35,10 @@ function HomeScreen() {
       <Box h={5} />
       <Flex w="100%" flexDir="column">
         {intro}
-        {isAndroid && state === "interactive" ? (
+        {/* xterm.js-only workaround; the React terminal uses a native input */}
+        {isAndroid &&
+        terminalVariant === "classic" &&
+        state === "interactive" ? (
           <>
             <Text>
               For Android users: press ENTER once if you have trouble typing

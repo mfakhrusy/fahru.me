@@ -1,9 +1,10 @@
 import { defineConfig, devices } from "@playwright/test";
+import type { TerminalVariant } from "./e2e/fixtures";
 
 const PORT = Number(process.env.E2E_PORT ?? 3090);
 const BASE_URL = process.env.E2E_BASE_URL ?? `http://localhost:${PORT}`;
 
-export default defineConfig({
+export default defineConfig<{ terminalVariant: TerminalVariant }>({
   testDir: "./e2e",
   timeout: 60_000,
   expect: { timeout: 15_000 },
@@ -18,20 +19,32 @@ export default defineConfig({
     screenshot: "only-on-failure",
   },
   projects: [
-    {
-      name: "desktop",
-      testIgnore: /mobile\.spec\.ts/,
-      use: {
-        ...devices["Desktop Chrome"],
-        viewport: { width: 1440, height: 900 },
-      },
-    },
-    {
-      name: "mobile",
-      testMatch: /mobile\.spec\.ts/,
-      // iPhone 13 viewport/touch/UA, but run on Chromium (no WebKit download needed)
-      use: { ...devices["iPhone 13"], browserName: "chromium" },
-    },
+    // Each layout runs twice: with the default xterm.js terminal and with the
+    // React terminal behind `?terminal=next` (see src/lib/featureFlags.ts).
+    ...(["classic", "next"] as const).flatMap((terminalVariant) => {
+      const suffix = terminalVariant === "next" ? "-next-terminal" : "";
+      return [
+        {
+          name: `desktop${suffix}`,
+          testIgnore: /mobile\.spec\.ts/,
+          use: {
+            ...devices["Desktop Chrome"],
+            viewport: { width: 1440, height: 900 },
+            terminalVariant,
+          },
+        },
+        {
+          name: `mobile${suffix}`,
+          testMatch: /mobile\.spec\.ts/,
+          // iPhone 13 viewport/touch/UA, but run on Chromium (no WebKit download needed)
+          use: {
+            ...devices["iPhone 13"],
+            browserName: "chromium" as const,
+            terminalVariant,
+          },
+        },
+      ];
+    }),
   ],
   // Reuses an already-running `npm run dev`; starts one otherwise.
   // Set E2E_BASE_URL to test something else (e.g. a `wrangler dev` prod build).
