@@ -1,6 +1,5 @@
 import { ExternalLinkIcon } from "@chakra-ui/icons";
-import { Link } from "@chakra-ui/react";
-import { InteractivityProps } from "@chakra-ui/styled-system";
+import { InteractivityProps, Link } from "@chakra-ui/react";
 import { HTMLAttributeAnchorTarget, PropsWithChildren } from "react";
 
 type Props = {

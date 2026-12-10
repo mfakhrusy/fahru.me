@@ -1,4 +1,4 @@
-import type { BackgroundProps } from "@chakra-ui/styled-system";
+import type { BackgroundProps } from "@chakra-ui/react";
 import { type PropsWithChildren } from "react";
 import { useSelector } from "react-redux";
 import { AppDesktopLayoutFullscreen } from "@/components/desktop/apps/layout/AppDesktopLayoutFullscreen";

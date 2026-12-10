@@ -1,4 +1,4 @@
-import { Flex } from "@chakra-ui/layout";
+import { Flex } from "@chakra-ui/react";
 import type { PropsWithChildren } from "react";
 import useIsTouchDevice from "@/lib/useIsTouchDevice";
 

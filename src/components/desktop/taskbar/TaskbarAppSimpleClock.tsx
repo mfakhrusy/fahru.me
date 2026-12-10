@@ -1,4 +1,4 @@
-import { Divider, Flex, Text } from "@chakra-ui/layout";
+import { Divider, Flex, Text } from "@chakra-ui/react";
 import styled from "@emotion/styled";
 import { format, parseISO } from "date-fns";
 import { useCallback } from "react";

@@ -1,5 +1,5 @@
-import { Flex } from "@chakra-ui/layout";
-import type { BackgroundProps } from "@chakra-ui/styled-system";
+import { Flex } from "@chakra-ui/react";
+import type { BackgroundProps } from "@chakra-ui/react";
 import { type PropsWithChildren, useCallback } from "react";
 import { useDispatch } from "react-redux";
 import { AppDesktopLayoutContent } from "@/components/desktop/apps/layout/AppDesktopLayoutContent";

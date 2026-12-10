@@ -1,4 +1,4 @@
-import { Flex, Text } from "@chakra-ui/layout";
+import { Flex, Text } from "@chakra-ui/react";
 import { format } from "date-fns";
 import parseISO from "date-fns/parseISO";
 import Calendar from "react-calendar";

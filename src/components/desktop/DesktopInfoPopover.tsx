@@ -1,11 +1,11 @@
-import { IconButton } from "@chakra-ui/button";
 import { InfoOutlineIcon } from "@chakra-ui/icons";
 import {
+  IconButton,
   Popover,
   PopoverBody,
   PopoverContent,
   PopoverTrigger,
-} from "@chakra-ui/popover";
+} from "@chakra-ui/react";
 
 export function DesktopInfoPopover() {
   return (

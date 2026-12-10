@@ -1,4 +1,4 @@
-import type { BackgroundProps } from "@chakra-ui/styled-system";
+import type { BackgroundProps } from "@chakra-ui/react";
 import styled from "@emotion/styled";
 import { motion, useDragControls } from "framer-motion";
 import {
