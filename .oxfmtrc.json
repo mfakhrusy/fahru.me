@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    ".agents",
+    ".vscode",
+    "node_modules",
+    ".next",
+    "dist",
+    ".vinext",
+    "playwright-report",
+    "test-results",
+    "*.log",
+    "yarn.lock",
+    "package-lock.json"
+  ],
+  "sortImports": {
+    "newlinesBetween": false
+  }
+}
