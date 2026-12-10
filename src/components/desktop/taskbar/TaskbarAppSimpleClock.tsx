@@ -20,11 +20,11 @@ export function TaskbarAppSimpleClock() {
   const dispatch = useDispatch();
 
   const currentTime = useSelector<RootState, string>(
-    (state) => state.desktop.currentTime
+    (state) => state.desktop.currentTime,
   );
 
   const taskbarMenu = useSelector<RootState, TaskbarState["taskbarMenu"]>(
-    (state) => state.taskbar.taskbarMenu
+    (state) => state.taskbar.taskbarMenu,
   );
 
   const handleClick = useCallback(() => {

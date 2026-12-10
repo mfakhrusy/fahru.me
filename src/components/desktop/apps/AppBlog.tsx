@@ -41,7 +41,7 @@ type IntroViewProps = {
 
 function IntroView({ hideIntro }: IntroViewProps) {
   const isFullScreen = useSelector<RootState, boolean>(
-    (state) => state.desktop.isActiveAppFullScreen
+    (state) => state.desktop.isActiveAppFullScreen,
   );
 
   const isTouchDevice = useIsTouchDevice();
@@ -96,7 +96,7 @@ function IntroView({ hideIntro }: IntroViewProps) {
 
 function MainView() {
   const isFullScreen = useSelector<RootState, boolean>(
-    (state) => state.desktop.isActiveAppFullScreen
+    (state) => state.desktop.isActiveAppFullScreen,
   );
 
   const isTouchDevice = useIsTouchDevice();

@@ -50,16 +50,16 @@ export type SetTimeWidgetActive = {
 type Action = {
   setActiveDesktopApp: (
     state: State,
-    action: SetActiveDesktopAppAction
+    action: SetActiveDesktopAppAction,
   ) => void;
   setFocusedDesktopApp: (
     state: State,
-    action: SetFocusedDesktopAppAction
+    action: SetFocusedDesktopAppAction,
   ) => void;
   setModal: (state: State, action: SetModalAction) => void;
   setActiveAppFullScreen: (
     state: State,
-    action: SetActiveAppFullScreen
+    action: SetActiveAppFullScreen,
   ) => void;
   setCurrentTime: (state: State, action: SetCurrentTime) => void;
 };
@@ -80,7 +80,7 @@ const desktopSlice = createSlice<State, Action, "desktop">({
     },
     setFocusedDesktopApp: (
       state: State,
-      action: SetFocusedDesktopAppAction
+      action: SetFocusedDesktopAppAction,
     ) => {
       state.focusedDesktopApp = action.payload;
     },

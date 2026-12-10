@@ -5,9 +5,9 @@
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "not_found_handling": "none",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
   },
   "vars": {
-    "NEXT_PUBLIC_API_HOST": "https://server.fahru.me"
-  }
+    "NEXT_PUBLIC_API_HOST": "https://server.fahru.me",
+  },
 }

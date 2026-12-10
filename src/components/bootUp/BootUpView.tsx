@@ -5,7 +5,7 @@ import {
 import useIsTouchDevice from "@/lib/useIsTouchDevice";
 
 const makeText: (isTouchDevice: boolean) => Array<AnimatedText> = (
-  isTouchDevice
+  isTouchDevice,
 ) => {
   const lastElement: AnimatedText = isTouchDevice
     ? {

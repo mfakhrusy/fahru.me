@@ -28,11 +28,11 @@ export function DesktopMainView() {
     useState<ContextMenuPosition>();
 
   const focusedApp = useSelector<RootState, App>(
-    (state) => state.desktop.focusedDesktopApp
+    (state) => state.desktop.focusedDesktopApp,
   );
 
   const taskbarMenu = useSelector<RootState, TaskbarState["taskbarMenu"]>(
-    (state) => state.taskbar.taskbarMenu
+    (state) => state.taskbar.taskbarMenu,
   );
 
   const setFocusedDesktopApp = useCallback<
@@ -41,7 +41,7 @@ export function DesktopMainView() {
 
   const setCurrentTime = useCallback<(currentTime: string) => SetCurrentTime>(
     (payload) => dispatch(setCurrentTimeAction(payload)),
-    [dispatch]
+    [dispatch],
   );
 
   useEffect(() => {
@@ -92,7 +92,7 @@ export function DesktopMainView() {
         }
       }
     },
-    [focusedApp, setFocusedDesktopApp]
+    [focusedApp, setFocusedDesktopApp],
   );
 
   const handleClick = useCallback(
@@ -103,7 +103,7 @@ export function DesktopMainView() {
         dispatch(setTaskbarMenu());
       }
     },
-    [dispatch, taskbarMenu, unfocusApp]
+    [dispatch, taskbarMenu, unfocusApp],
   );
 
   const handleContextMenu = useCallback(
@@ -116,11 +116,11 @@ export function DesktopMainView() {
       const menuHeight = 336;
       const x = Math.min(
         e.clientX - desktopRect.left,
-        desktopRect.width - menuWidth - 8
+        desktopRect.width - menuWidth - 8,
       );
       const y = Math.min(
         e.clientY - desktopRect.top,
-        desktopRect.height - menuHeight - 8
+        desktopRect.height - menuHeight - 8,
       );
 
       setFocusedDesktopApp("DesktopMainView");
@@ -133,7 +133,7 @@ export function DesktopMainView() {
         dispatch(setTaskbarMenu());
       }
     },
-    [dispatch, setFocusedDesktopApp, taskbarMenu]
+    [dispatch, setFocusedDesktopApp, taskbarMenu],
   );
 
   return (

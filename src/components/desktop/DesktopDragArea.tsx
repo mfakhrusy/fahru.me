@@ -34,11 +34,11 @@ export const DesktopDragArea = () => {
   const dispatch = useDispatch();
 
   const focusedApp = useSelector<RootState, App>(
-    (state) => state.desktop.focusedDesktopApp
+    (state) => state.desktop.focusedDesktopApp,
   );
 
   const activeApp = useSelector<RootState, App>(
-    (state) => state.desktop.activeDesktopApp
+    (state) => state.desktop.activeDesktopApp,
   );
 
   const setFocusedDesktopApp = useCallback<

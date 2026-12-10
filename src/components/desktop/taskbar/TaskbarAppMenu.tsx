@@ -28,11 +28,11 @@ export function TaskbarAppMenu() {
 
   const setModal = useCallback<(args: ModalState) => SetModalAction>(
     (payload) => dispatch(setModalAction(payload)),
-    [dispatch]
+    [dispatch],
   );
 
   const taskbarMenu = useSelector<RootState, TaskbarState["taskbarMenu"]>(
-    (state) => state.taskbar.taskbarMenu
+    (state) => state.taskbar.taskbarMenu,
   );
 
   return (

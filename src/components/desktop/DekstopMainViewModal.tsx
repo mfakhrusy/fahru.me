@@ -7,7 +7,7 @@ import { type ModalState, setModal } from "@/store/desktop";
 export function DesktopMainViewModal() {
   const dispatch = useDispatch();
   const modal = useSelector<RootState, ModalState>(
-    (state) => state.desktop.modal
+    (state) => state.desktop.modal,
   );
 
   switch (modal) {

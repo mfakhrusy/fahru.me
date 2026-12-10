@@ -27,7 +27,7 @@ function isTouchDevice() {
     return true;
 
   const query = ["(", prefixes.join("touch-enabled),("), "heartz", ")"].join(
-    ""
+    "",
   );
 
   return mq(query);
