@@ -47,7 +47,7 @@
     "@types/react-dom": "^19.2.3",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
-    "typescript": "^5.0.4",
+    "typescript": "^7.0.2",
     "vinext": "^1.4.8",
     "vite": "^8.4.2",
     "wrangler": "^4.20.3"
