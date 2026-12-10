@@ -5,19 +5,19 @@ export type UseDelayRenderConfig = {
   delayAmount: number;
 };
 
+/** On touch devices, delays rendering by `delayAmount` ms; renders immediately otherwise. */
 export default function useDelayRenderOnTouchDevice({
   delayAmount,
 }: UseDelayRenderConfig) {
   const isTouchDevice = useIsTouchDevice();
-  const [shouldRenderContent, setshouldRenderContent] = useState(false);
+  const [delayElapsed, setDelayElapsed] = useState(false);
 
   useEffect(() => {
-    if (isTouchDevice) {
-      setTimeout(() => setshouldRenderContent(true), delayAmount);
-    } else {
-      setshouldRenderContent(true);
-    }
+    if (!isTouchDevice) return;
+
+    const timeout = setTimeout(() => setDelayElapsed(true), delayAmount);
+    return () => clearTimeout(timeout);
   }, [delayAmount, isTouchDevice]);
 
-  return shouldRenderContent;
+  return !isTouchDevice || delayElapsed;
 }
