@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vinext dev -p 3090",
+    "dev": "vinext dev --port 3090",
     "build": "vinext build",
     "build:cloudflare": "vite build --app",
     "start": "vinext start",
@@ -31,7 +31,7 @@
     "react-calendar": "^6.0.1",
     "react-device-detect": "^2.2.3",
     "react-dom": "^19.2.7",
-    "react-icons": "^4.8.0",
+    "react-icons": "^5.7.0",
     "react-markdown": "^8.0.7",
     "react-redux": "^9.3.0",
     "rehype-raw": "^6.1.1",
@@ -39,7 +39,7 @@
     "xterm-addon-fit": "^0.7.0"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.40.0",
+    "@cloudflare/vite-plugin": "^1.72.1",
     "@types/node": "^25.9.1",
     "@types/react": "^19.2.16",
     "@types/react-dom": "^19.2.3",
@@ -53,8 +53,8 @@
     "eslint-plugin-react": "^7.29.3",
     "prettier": "^2.4.1",
     "typescript": "^5.0.4",
-    "vinext": "^0.0.7",
-    "vite": "^7.3.5",
+    "vinext": "^1.4.8",
+    "vite": "^8.4.2",
     "wrangler": "^4.20.3"
   }
 }

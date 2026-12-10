@@ -1,7 +1,7 @@
 {
   "name": "fahru-dot-me",
-  "main": "worker/index.ts",
-  "compatibility_date": "2025-03-25",
+  "main": "vinext/server/fetch-handler",
+  "compatibility_date": "2026-02-12",
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "not_found_handling": "none",
