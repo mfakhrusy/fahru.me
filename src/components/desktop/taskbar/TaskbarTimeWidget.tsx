@@ -1,6 +1,5 @@
 import { Flex, Text } from "@chakra-ui/react";
-import { format } from "date-fns";
-import parseISO from "date-fns/parseISO";
+import { format, parseISO } from "date-fns";
 import Calendar from "react-calendar";
 import { useSelector } from "react-redux";
 import height from "@/lib/height";

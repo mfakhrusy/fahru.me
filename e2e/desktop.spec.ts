@@ -193,6 +193,11 @@ test("taskbar clock opens a ticking time widget with calendar", async ({
   const first = await bigClock.innerText();
   await expect.poll(() => bigClock.innerText()).not.toBe(first);
 
+  // long date line, date-fns "cccc, d LLLL yyyy" (e.g. "Thursday, 10 December 2026")
+  const today = new Date();
+  const longDate = `${today.toLocaleDateString("en-GB", { weekday: "long" })}, ${today.getDate()} ${today.toLocaleDateString("en-GB", { month: "long" })} ${today.getFullYear()}`;
+  await expect(page.getByText(longDate, { exact: true })).toBeVisible();
+
   await clock.click();
   await expect.poll(calendarOnScreen).toBe(false);
 });
