@@ -211,6 +211,20 @@ test("wifi and info popovers", async ({ page }) => {
   await expect(page.getByText(/double click or single click/)).toBeVisible();
 });
 
+test("wifi icon follows the browser's online/offline state", async ({
+  page,
+  context,
+}) => {
+  const wifiButton = page.getByRole("button", { name: "button" }).first();
+
+  await context.setOffline(true);
+  await wifiButton.click();
+  await expect(page.getByText("404 Internet Not Found")).toBeVisible();
+
+  await context.setOffline(false);
+  await expect(page.getByText("Connected to the Internet")).toBeVisible();
+});
+
 test("right-click menu opens, closes, and stays on screen", async ({
   page,
 }) => {

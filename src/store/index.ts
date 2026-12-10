@@ -1,11 +1,9 @@
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
-import connectionReducer from "./connection";
 import desktopReducer from "./desktop";
 import guestbookReducer from "./guestbook";
 import taskbarReducer from "./taskbar";
 
 const rootReducer = combineReducers({
-  connection: connectionReducer,
   desktop: desktopReducer,
   taskbar: taskbarReducer,
   guestbook: guestbookReducer,

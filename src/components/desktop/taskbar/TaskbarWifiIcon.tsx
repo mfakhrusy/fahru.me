@@ -12,15 +12,14 @@ import {
 import { useEffect } from "react";
 import { BiWifi, BiWifiOff } from "react-icons/bi";
 import { useSelector, useDispatch } from "react-redux";
+import useOnlineStatus from "@/lib/useOnlineStatus";
 import type { RootState } from "@/store";
 import { type TaskbarState, setTaskbarMenu } from "@/store/taskbar";
 
 export function TaskbarWifiIcon() {
   const dispatch = useDispatch();
   const { isOpen, onClose, onOpen } = useDisclosure();
-  const serverReachable = useSelector<RootState, boolean>(
-    (state) => state.connection.serverReachable,
-  );
+  const isOnline = useOnlineStatus();
 
   const taskbarMenu = useSelector<RootState, TaskbarState["taskbarMenu"]>(
     (state) => state.taskbar.taskbarMenu,
@@ -51,14 +50,14 @@ export function TaskbarWifiIcon() {
             _hover={{ bgColor: "transparent" }}
             onClick={onOpen}
           >
-            {serverReachable ? <BiWifi /> : <BiWifiOff />}
+            {isOnline ? <BiWifi /> : <BiWifiOff />}
           </IconButton>
         </PopoverTrigger>
         <PopoverContent width="100%">
           <PopoverArrow />
           <PopoverBody>
             <Text color="black" fontSize="12px">
-              {serverReachable
+              {isOnline
                 ? "Connected to the Internet"
                 : "404 Internet Not Found"}
             </Text>
