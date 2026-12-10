@@ -1,6 +1,6 @@
 import { CloseIcon } from "@chakra-ui/icons";
 import { Flex, Icon, Text } from "@chakra-ui/react";
-import type { BackgroundProps } from "@chakra-ui/system";
+import type { BackgroundProps } from "@chakra-ui/react";
 import type { PointerEvent, PropsWithChildren } from "react";
 import { BiExitFullscreen, BiFullscreen } from "react-icons/bi";
 

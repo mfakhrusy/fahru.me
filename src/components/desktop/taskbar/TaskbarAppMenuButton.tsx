@@ -1,5 +1,4 @@
-import { Image } from "@chakra-ui/image";
-import { Divider, Flex, Text } from "@chakra-ui/layout";
+import { Divider, Flex, Image, Text } from "@chakra-ui/react";
 import { useCallback } from "react";
 import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";

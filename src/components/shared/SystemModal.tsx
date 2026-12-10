@@ -1,4 +1,3 @@
-import { Button } from "@chakra-ui/button";
 import {
   AlertDialog,
   AlertDialogBody,
@@ -6,7 +5,8 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogOverlay,
-} from "@chakra-ui/modal";
+  Button,
+} from "@chakra-ui/react";
 import { useRef } from "react";
 
 type Props = {

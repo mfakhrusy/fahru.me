@@ -1,4 +1,4 @@
-import type { BackgroundProps } from "@chakra-ui/styled-system";
+import type { BackgroundProps } from "@chakra-ui/react";
 import type { PropsWithChildren } from "react";
 import { AppDesktopLayout } from "@/components/desktop/apps/layout/AppDesktopLayout";
 import { AppLayoutContent } from "@/components/desktop/apps/layout/AppLayoutContent";
