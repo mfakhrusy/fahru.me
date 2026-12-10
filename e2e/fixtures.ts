@@ -33,7 +33,7 @@ export const test = base.extend<{ errorLog: ErrorLog }>({
       }
       expect(
         unexpected,
-        "unexpected console errors / uncaught exceptions"
+        "unexpected console errors / uncaught exceptions",
       ).toEqual([]);
     },
     { auto: true },

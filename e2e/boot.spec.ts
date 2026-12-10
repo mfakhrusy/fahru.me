@@ -17,7 +17,7 @@ test("boot-up animation finishes and ENTER goes to /home", async ({ page }) => {
   await page.goto("/boot-up");
   await expect(page.getByText("Starting the site")).toBeVisible();
   await expect(
-    page.getByText("Please press ENTER/RETURN to continue")
+    page.getByText("Please press ENTER/RETURN to continue"),
   ).toBeVisible();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/home$/);
@@ -91,7 +91,7 @@ test("shutdown screen: any key shows prompt, ENTER boots again", async ({
   await page.waitForTimeout(500);
   await page.keyboard.press("a");
   await expect(
-    page.getByText("hit ENTER/RETURN key to start the boot process")
+    page.getByText("hit ENTER/RETURN key to start the boot process"),
   ).toBeVisible();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/boot-up$/);

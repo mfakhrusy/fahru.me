@@ -52,7 +52,7 @@ export function AppDesktopLayoutWindowed({
 
   const setFullScreen = useCallback<(args: boolean) => SetActiveAppFullScreen>(
     (payload) => dispatch(setActiveAppFullScreen(payload)),
-    [dispatch]
+    [dispatch],
   );
 
   const isDraggable = dragConstraintRef ? true : false;

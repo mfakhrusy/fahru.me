@@ -19,11 +19,11 @@ export function TaskbarWifiIcon() {
   const dispatch = useDispatch();
   const { isOpen, onClose, onOpen } = useDisclosure();
   const serverReachable = useSelector<RootState, boolean>(
-    (state) => state.connection.serverReachable
+    (state) => state.connection.serverReachable,
   );
 
   const taskbarMenu = useSelector<RootState, TaskbarState["taskbarMenu"]>(
-    (state) => state.taskbar.taskbarMenu
+    (state) => state.taskbar.taskbarMenu,
   );
 
   useEffect(() => {

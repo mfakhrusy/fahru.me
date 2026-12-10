@@ -21,7 +21,7 @@ export function DesktopTouchView() {
   >((payload) => dispatch(setActiveDesktopAppAction(payload)), [dispatch]);
 
   const activeApp = useSelector<RootState, App>(
-    (state) => state.desktop.activeDesktopApp
+    (state) => state.desktop.activeDesktopApp,
   );
 
   return (

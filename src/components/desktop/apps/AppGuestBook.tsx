@@ -27,7 +27,7 @@ export const AppGuestBook = () => {
   const dispatch = useDispatch<AppDispatch>();
   const onClose = () => dispatch(setActiveDesktopApp("DesktopMainView"));
   const pendingGuestbookEntrySubmission = useSelector(
-    (state: RootState) => state.guestbook.pendingGuestbookEntrySubmission
+    (state: RootState) => state.guestbook.pendingGuestbookEntrySubmission,
   );
 
   useEffect(() => {
@@ -59,18 +59,18 @@ export const AppGuestBook = () => {
               name: data.name as string,
               website: data.website as string,
               message: data.message as string,
-            })
+            }),
           );
         })
         .catch((error) => {
           console.error("Error:", error);
         });
     },
-    [dispatch]
+    [dispatch],
   );
 
   const { guestbookEntries, loading } = useSelector(
-    (state: RootState) => state.guestbook
+    (state: RootState) => state.guestbook,
   );
 
   // check if guestbookEntries contains the pendingGuestbookEntrySubmission
@@ -81,7 +81,7 @@ export const AppGuestBook = () => {
           entry.name === pendingGuestbookEntrySubmission.name &&
           entry.message === pendingGuestbookEntrySubmission.message &&
           entry.website === pendingGuestbookEntrySubmission.website &&
-          entry.verified
+          entry.verified,
       );
 
       const existAndNotVerified = guestbookEntries.some(
@@ -89,7 +89,7 @@ export const AppGuestBook = () => {
           entry.name === pendingGuestbookEntrySubmission.name &&
           entry.message === pendingGuestbookEntrySubmission.message &&
           entry.website === pendingGuestbookEntrySubmission.website &&
-          !entry.verified
+          !entry.verified,
       );
 
       const notExist = !existAndVerified && !existAndNotVerified;
@@ -185,7 +185,7 @@ export const AppGuestBook = () => {
                       <Link
                         href={
                           pendingGuestbookEntrySubmission.website.includes(
-                            "http"
+                            "http",
                           )
                             ? pendingGuestbookEntrySubmission.website
                             : `https://${pendingGuestbookEntrySubmission.website}`
@@ -197,7 +197,7 @@ export const AppGuestBook = () => {
                       >
                         {pendingGuestbookEntrySubmission.website.replace(
                           /^https?:\/\//,
-                          ""
+                          "",
                         )}
                       </Link>
                     </div>

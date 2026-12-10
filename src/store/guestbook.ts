@@ -33,13 +33,13 @@ export const fetchGuestbook = createAsyncThunk(
   "guestbook/fetchGuestbook",
   async () => {
     const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API_HOST}/guestbook/list`
+      `${process.env.NEXT_PUBLIC_API_HOST}/guestbook/list`,
     );
     if (!response.ok) throw new Error("Failed to fetch guestbook data");
     const data = await response.json();
 
     return data as GuestbookEntry[];
-  }
+  },
 );
 
 const guestbookSlice = createSlice({
@@ -64,7 +64,7 @@ const guestbookSlice = createSlice({
     },
     setPendingGuestbookEntrySubmission: (
       state,
-      action: ActionSetupPendingGuestbookEntrySubmission
+      action: ActionSetupPendingGuestbookEntrySubmission,
     ) => {
       localStorage.setItem(
         "guestbookForm",
@@ -72,7 +72,7 @@ const guestbookSlice = createSlice({
           name: action.payload.name,
           message: action.payload.message,
           website: action.payload.website || "",
-        })
+        }),
       );
       state.pendingGuestbookEntrySubmission = action.payload;
     },

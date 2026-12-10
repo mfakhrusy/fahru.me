@@ -27,17 +27,17 @@ test("renders all icons with loaded images and the wallpaper", async ({
 
   const { wallpaper, icons } = await page.evaluate(async () => {
     const bgs = Array.from(document.querySelectorAll("div")).map(
-      (d) => getComputedStyle(d).backgroundImage
+      (d) => getComputedStyle(d).backgroundImage,
     );
     const urls = Array.from(
       new Set(
-        bgs.filter((b) => b.includes("/icons/")).map((b) => b.slice(5, -2))
-      )
+        bgs.filter((b) => b.includes("/icons/")).map((b) => b.slice(5, -2)),
+      ),
     );
     return {
       wallpaper: bgs.some((b) => b.includes("debian-uwu")),
       icons: await Promise.all(
-        urls.map(async (u) => ({ u, status: (await fetch(u)).status }))
+        urls.map(async (u) => ({ u, status: (await fetch(u)).status })),
       ),
     };
   });
@@ -104,7 +104,7 @@ test("window can be dragged by its title bar", async ({ page }) => {
 
   const after = await box(titleBar(page, "Contacts"));
   expect(
-    Math.abs(after.x - before.x) + Math.abs(after.y - before.y)
+    Math.abs(after.x - before.x) + Math.abs(after.y - before.y),
   ).toBeGreaterThan(50);
 });
 
@@ -118,7 +118,7 @@ test("desktop icon can be dragged", async ({ page }) => {
 
   const after = await box(icon);
   expect(
-    Math.abs(after.x - before.x) + Math.abs(after.y - before.y)
+    Math.abs(after.x - before.x) + Math.abs(after.y - before.y),
   ).toBeGreaterThan(50);
 });
 
@@ -190,7 +190,7 @@ test("right-click menu opens, closes, and stays on screen", async ({
   await page.mouse.click(800, 500, { button: "right" });
   await expect(menu).toBeVisible();
   expect(
-    await menu.evaluate((i: HTMLImageElement) => i.naturalWidth)
+    await menu.evaluate((i: HTMLImageElement) => i.naturalWidth),
   ).toBeGreaterThan(0);
   await page.keyboard.press("Escape");
   await expect(menu).toHaveCount(0);
@@ -213,7 +213,7 @@ test("shutdown dialog: cancel, then confirm runs shutdown", async ({
   await page.getByText("Shutdown", { exact: true }).click();
   const dialog = page.getByRole("alertdialog");
   await expect(
-    dialog.getByText("Are you sure you want to shutdown the system?")
+    dialog.getByText("Are you sure you want to shutdown the system?"),
   ).toBeVisible();
   await dialog.getByRole("button", { name: "Cancel" }).click();
   await expect(dialog).toHaveCount(0);
@@ -264,7 +264,7 @@ test("blog: intro, external link, and inline iframe", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Read Here" })).toHaveCount(0);
   await expect(page.getByTitle("blog")).toHaveAttribute(
     "src",
-    "https://blog.fahru.me"
+    "https://blog.fahru.me",
   );
 });
 
@@ -273,19 +273,19 @@ test("projects: demo image loads and links are correct", async ({ page }) => {
   const img = page.getByAltText("Mathematic Hub: Equation Visualizer");
   await expect
     .poll(() =>
-      img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)
+      img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0),
     )
     .toBe(true);
   await expect(page.getByRole("link", { name: /GitHub/ })).toHaveAttribute(
     "href",
-    "https://github.com/mfakhrusy/math-hub"
+    "https://github.com/mfakhrusy/math-hub",
   );
 });
 
 test("contacts: all links render", async ({ page }) => {
   await openApp(page, "Contacts");
   await expect(
-    page.getByRole("link", { name: "hello@fahru.me" })
+    page.getByRole("link", { name: "hello@fahru.me" }),
   ).toHaveAttribute("href", "mailto:hello@fahru.me");
   await expect(page.locator(".react-markdown a")).toHaveCount(6);
 });

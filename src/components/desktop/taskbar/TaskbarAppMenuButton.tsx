@@ -9,7 +9,7 @@ import { type TaskbarState, setTaskbarMenu } from "@/store/taskbar";
 export function TaskbarAppMenuButton() {
   const dispatch = useDispatch();
   const taskbarMenu = useSelector<RootState, TaskbarState["taskbarMenu"]>(
-    (state) => state.taskbar.taskbarMenu
+    (state) => state.taskbar.taskbarMenu,
   );
 
   const handleClick = useCallback(() => {

@@ -27,7 +27,7 @@ export function AppDesktopLayoutFullscreen({
 
   const setFullScreen = useCallback<(args: boolean) => SetActiveAppFullScreen>(
     (payload) => dispatch(setActiveAppFullScreen(payload)),
-    [dispatch]
+    [dispatch],
   );
 
   return (

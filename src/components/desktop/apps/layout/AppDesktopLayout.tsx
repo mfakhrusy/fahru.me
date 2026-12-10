@@ -20,7 +20,7 @@ export function AppDesktopLayout({
   noPadding = false,
 }: PropsWithChildren<AppDesktopLayoutProps>) {
   const isFullScreen = useSelector<RootState, boolean>(
-    (state) => state.desktop.isActiveAppFullScreen
+    (state) => state.desktop.isActiveAppFullScreen,
   );
 
   if (isFullScreen) {

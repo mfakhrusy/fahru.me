@@ -10,11 +10,11 @@ import { TaskbarState } from "@/store/taskbar";
 
 export function TaskbarTimeWidget() {
   const currentTime = useSelector<RootState, string>(
-    (state) => state.desktop.currentTime
+    (state) => state.desktop.currentTime,
   );
 
   const taskbarMenu = useSelector<RootState, TaskbarState["taskbarMenu"]>(
-    (state) => state.taskbar.taskbarMenu
+    (state) => state.taskbar.taskbarMenu,
   );
 
   return (

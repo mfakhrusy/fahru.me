@@ -22,7 +22,7 @@ export function AppTerminal() {
 
   const onClose = useCallback(
     () => setActiveDesktopApp("DesktopMainView"),
-    [setActiveDesktopApp]
+    [setActiveDesktopApp],
   );
 
   const shouldRenderTerminal = useDelayRenderOnTouchDevice({

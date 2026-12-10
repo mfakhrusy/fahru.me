@@ -60,6 +60,6 @@ export function Typewriter({
         })}
       </motion.p>
     ),
-    [duration, stepSize, stepTimeSecond, textArr]
+    [duration, stepSize, stepTimeSecond, textArr],
   );
 }
