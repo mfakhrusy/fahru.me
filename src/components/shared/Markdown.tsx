@@ -1,6 +1,5 @@
 import { ExternalLinkIcon } from "@chakra-ui/icons";
-import type { Components } from "react-markdown/lib/ast-to-react";
-import { ReactMarkdown } from "react-markdown/lib/react-markdown";
+import ReactMarkdown, { type Components } from "react-markdown";
 import rehypeRaw from "rehype-raw";
 
 type Props = {
@@ -15,12 +14,12 @@ const components = {
 
 export function Markdown({ children }: Props) {
   return (
-    <ReactMarkdown
-      className="react-markdown"
-      rehypePlugins={[rehypeRaw]}
-      components={components}
-    >
-      {children}
-    </ReactMarkdown>
+    // react-markdown 10 has no className prop; styles in markdown.css
+    // target this wrapper
+    <div className="react-markdown">
+      <ReactMarkdown rehypePlugins={[rehypeRaw]} components={components}>
+        {children}
+      </ReactMarkdown>
+    </div>
   );
 }

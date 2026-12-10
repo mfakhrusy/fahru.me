@@ -37,9 +37,9 @@
     "react-device-detect": "^2.2.3",
     "react-dom": "^19.2.7",
     "react-icons": "^5.7.0",
-    "react-markdown": "^8.0.7",
+    "react-markdown": "^10.1.0",
     "react-redux": "^9.3.0",
-    "rehype-raw": "^6.1.1"
+    "rehype-raw": "^7.0.0"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.72.1",
