@@ -1,6 +1,6 @@
 // https://stackoverflow.com/a/61519537/5835100
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import {
   isAndroid,
   isIPad13,
@@ -33,36 +33,49 @@ function isTouchDevice() {
   return mq(query);
 }
 
-export default function useIsTouchDevice() {
-  const isTouchLS =
-    typeof window === "undefined"
-      ? null
-      : localStorage.getItem("isTouchDevice");
-  const [isTouch, setIsTouch] = useState(false);
+const STORAGE_KEY = "isTouchDevice";
 
-  useEffect(() => {
-    if (isTouchLS === "" || isTouchLS === null) {
-      const newIsTouch =
-        isAndroid ||
-        isIPad13 ||
-        isIPhone13 ||
-        isWinPhone ||
-        isMobileSafari ||
-        isTablet ||
-        isTouchDevice();
-      setIsTouch(newIsTouch);
+function detectTouchDevice(): boolean {
+  return (
+    isAndroid ||
+    isIPad13 ||
+    isIPhone13 ||
+    isWinPhone ||
+    isMobileSafari ||
+    isTablet ||
+    isTouchDevice()
+  );
+}
 
-      localStorage.setItem("isTouchDevice", newIsTouch);
+let cachedIsTouch: boolean | undefined;
+
+/** Detects once per page load, remembering the result in localStorage. */
+function getSnapshot(): boolean {
+  if (cachedIsTouch === undefined) {
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem(STORAGE_KEY);
+    } catch {
+      // storage unavailable (e.g. blocked); fall back to detection
     }
-  }, [isTouch, isTouchLS]);
 
-  if (isTouchLS === "" || isTouchLS === null) {
-    return isTouch;
-  } else {
-    if (isTouchLS === "false") {
-      return false;
+    if (stored === "true" || stored === "false") {
+      cachedIsTouch = stored === "true";
     } else {
-      return true;
+      cachedIsTouch = detectTouchDevice();
+      try {
+        localStorage.setItem(STORAGE_KEY, String(cachedIsTouch));
+      } catch {
+        // ignore
+      }
     }
   }
+  return cachedIsTouch;
+}
+
+const subscribe = () => () => {};
+const getServerSnapshot = () => false;
+
+export default function useIsTouchDevice(): boolean {
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }

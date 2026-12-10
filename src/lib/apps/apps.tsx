@@ -3,7 +3,6 @@ import { AppAboutSite } from "@/components/desktop/apps/AppAboutSite";
 import { AppBlog } from "@/components/desktop/apps/AppBlog";
 import { AppContacts } from "@/components/desktop/apps/AppContacts";
 import { AppEducation } from "@/components/desktop/apps/AppEducation";
-import { AppGuestBook } from "@/components/desktop/apps/AppGuestBook";
 import { AppProjects } from "@/components/desktop/apps/AppProjects";
 import { AppTerminal } from "@/components/desktop/apps/AppTerminal";
 import { AppTodo } from "@/components/desktop/apps/AppTodo";
@@ -70,6 +69,7 @@ export function makeMarkdownBasedApps(): Array<DesktopIcon> {
       title: "To-Dos",
       component: <AppTodo />,
     },
+    // Hidden for now; re-add `import { AppGuestBook } ...` when enabling.
     // {
     //   iconName: "puzzle.png", // TODO: change
     //   appName: "AppGuestBook",

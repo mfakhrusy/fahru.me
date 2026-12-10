@@ -15,7 +15,7 @@ export const serverReachable = function () {
     xhr.send();
     const status = xhr.status;
     return (status >= 200 && status < 300) || status === 304;
-  } catch (error) {
+  } catch {
     return false;
   }
 };
