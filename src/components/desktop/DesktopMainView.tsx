@@ -78,16 +78,16 @@ export function DesktopMainView() {
   }, [dispatch, focusedApp, setFocusedDesktopApp]);
 
   const unfocusApp = useCallback(
-    (e) => {
+    (e: React.MouseEvent) => {
       const isFocusedOnAnyApp = focusedApp !== "DesktopMainView";
 
       if (isFocusedOnAnyApp) {
-        const isTargetNotDesktopIcon =
-          (e.target as HTMLDivElement)?.className
-            .split(" ")
-            .includes(className.desktopIcon) === false;
+        // `closest` works for SVG targets too (their className isn't a string)
+        const isTargetDesktopIcon =
+          e.target instanceof Element &&
+          e.target.closest(`.${className.desktopIcon}`) !== null;
 
-        if (isTargetNotDesktopIcon) {
+        if (!isTargetDesktopIcon) {
           setFocusedDesktopApp("DesktopMainView");
         }
       }

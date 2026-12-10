@@ -1,6 +1,5 @@
 https://linux.fahru.me site repository.
 
-
 ## End-to-end tests
 
 Playwright tests live in `e2e/` and cover the boot/home terminal, the desktop
@@ -18,5 +17,4 @@ npx wrangler dev -c dist/fahru_dot_me/wrangler.json --port 8789
 E2E_BASE_URL=http://localhost:8789 npm run test:e2e
 ```
 
-Any uncaught exception or `console.error` fails a test, except the known
-issues listed in `KNOWN_ERRORS` in `e2e/fixtures.ts`.
+Any uncaught exception or `console.error` fails a test (see `e2e/fixtures.ts`).

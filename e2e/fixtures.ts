@@ -5,31 +5,17 @@ import {
   type Page,
 } from "@playwright/test";
 
-/**
- * Known, pre-existing console errors. Anything not listed here fails the test,
- * so new runtime errors are caught. Remove an entry once the bug is fixed.
- */
-const KNOWN_ERRORS: Array<{ pattern: RegExp; reason: string }> = [
-  {
-    // DesktopMainView's click handler calls className.split, but an SVG's
-    // className is an SVGAnimatedString (e.g. clicking a window's close icon).
-    pattern: /className\.split is not a function/,
-    reason: "DesktopMainView unfocusApp assumes string className",
-  },
-  {
-    // <ExternalLinkIcon /> in AppAboutSite markdown is rendered as raw HTML.
-    pattern: /The tag <%s> is unrecognized in this browser/,
-    reason: "ExternalLinkIcon used inside markdown",
-  },
-];
-
 type ErrorLog = { errors: string[]; allow: (pattern: RegExp) => void };
 
+/**
+ * Fails any test that logs a console error or throws an uncaught exception.
+ * A test that expects a specific error can call `errorLog.allow(/pattern/)`.
+ */
 export const test = base.extend<{ errorLog: ErrorLog }>({
   errorLog: [
     async ({ page }, use, testInfo) => {
       const errors: string[] = [];
-      const allowed: RegExp[] = KNOWN_ERRORS.map((k) => k.pattern);
+      const allowed: RegExp[] = [];
 
       page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
       page.on("console", (msg) => {
