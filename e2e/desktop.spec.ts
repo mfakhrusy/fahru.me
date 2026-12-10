@@ -147,6 +147,29 @@ test.describe("Applications menu", () => {
     await page.mouse.click(900, 600);
     await expect(page.getByText("Reboot", { exact: true })).toBeHidden();
   });
+
+  test("closes when clicking the taskbar's empty area", async ({ page }) => {
+    await openAppMenu(page);
+    await page.mouse.click(700, 17); // between "Applications" and the wifi icon
+    await expect(page.getByText("Reboot", { exact: true })).toBeHidden();
+  });
+});
+
+test("time widget closes when clicking the taskbar's empty area", async ({
+  page,
+}) => {
+  const clock = page
+    .locator("p")
+    .filter({ hasText: /^\d\d$/ })
+    .filter({ visible: true })
+    .first();
+  const calendarOnScreen = async () =>
+    ((await page.locator(".react-calendar").boundingBox())?.y ?? -1) >= 0;
+
+  await clock.click();
+  await expect.poll(calendarOnScreen).toBe(true);
+  await page.mouse.click(700, 17);
+  await expect.poll(calendarOnScreen).toBe(false);
 });
 
 test("taskbar clock opens a ticking time widget with calendar", async ({
