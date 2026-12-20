@@ -67,7 +67,9 @@ test("icon focus: click highlights, Escape clears, Enter opens", async ({
 for (const [icon, windowTitle, content] of APPS) {
   test(`app "${icon}" opens with its content and closes`, async ({ page }) => {
     await openApp(page, icon, windowTitle);
-    if (content) {
+    if (icon === "Creative") {
+      await expect(page.getByTitle("creative")).toBeVisible();
+    } else if (content) {
       await expect(page.getByText(content).first()).toBeVisible();
     } else {
       await expectTerminal(page, PROMPT);
@@ -310,6 +312,17 @@ test("blog: intro, external link, and inline iframe", async ({ page }) => {
   await expect(page.getByTitle("blog")).toHaveAttribute(
     "src",
     "https://blog.fahru.me",
+  );
+});
+
+test("creative opens inline without a prompt", async ({ page }) => {
+  await openApp(page, "Creative");
+  await expect(page.getByRole("link", { name: /Open in New Tab/ })).toHaveCount(
+    0,
+  );
+  await expect(page.getByTitle("creative")).toHaveAttribute(
+    "src",
+    "https://creative.fahru.me",
   );
 });
 

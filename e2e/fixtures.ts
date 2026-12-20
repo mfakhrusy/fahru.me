@@ -69,13 +69,13 @@ export const PROMPT = /guest@fakhrusy\.com ~\$/;
 export const APPS: Array<[string, string, string | null]> = [
   ["Hobby Projects", "Hobby Projects", "Mathematic Hub: Equation Visualizer"],
   ["Blog", "Blog", "My Blog"],
+  ["Creative", "Creative", null],
   ["Terminal", "Terminal", null],
   ["About Me", "About Me", "Professional Headline"],
   ["About Site", "About Site", "Tech Stack & Libraries"],
   ["Contacts", "Contacts", "hello@fahru.me"],
   ["Education", "Education", "Bandung Institute of Technology"],
   ["Work History", "Work History", "Ruangguru"],
-  ["To-Dos", "Todo", "List of things that I want to implement"],
 ];
 
 /** The terminal's output area: xterm's DOM rows, or the React terminal's log. */

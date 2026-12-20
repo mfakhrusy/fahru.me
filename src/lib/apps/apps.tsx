@@ -1,11 +1,11 @@
 import { AppAboutMe } from "@/components/desktop/apps/AppAboutMe";
 import { AppAboutSite } from "@/components/desktop/apps/AppAboutSite";
-import { AppBlog } from "@/components/desktop/apps/AppBlog";
+import { AppBlog, AppCreative } from "@/components/desktop/apps/AppBlog";
 import { AppContacts } from "@/components/desktop/apps/AppContacts";
 import { AppEducation } from "@/components/desktop/apps/AppEducation";
 import { AppProjects } from "@/components/desktop/apps/AppProjects";
 import { AppTerminal } from "@/components/desktop/apps/AppTerminal";
-import { AppTodo } from "@/components/desktop/apps/AppTodo";
+// import { AppTodo } from "@/components/desktop/apps/AppTodo";
 import { AppWorkHistory } from "@/components/desktop/apps/AppWorkHistory";
 
 const apps = [
@@ -18,6 +18,7 @@ const apps = [
   "AppContacts",
   "AppProjects",
   "AppBlog",
+  "AppCreative",
   "AppTodo",
   "AppGuestBook",
 ] as const;
@@ -63,12 +64,13 @@ export function makeMarkdownBasedApps(): Array<DesktopIcon> {
       title: "Work History",
       component: <AppWorkHistory />,
     },
-    {
-      iconName: "puzzle.png",
-      appName: "AppTodo",
-      title: "To-Dos",
-      component: <AppTodo />,
-    },
+    // To-Dos is disabled.
+    // {
+    //   iconName: "puzzle.png",
+    //   appName: "AppTodo",
+    //   title: "To-Dos",
+    //   component: <AppTodo />,
+    // },
     // Hidden for now; re-add `import { AppGuestBook } ...` when enabling.
     // {
     //   iconName: "puzzle.png", // TODO: change
@@ -92,6 +94,12 @@ export function makeLocalApps(): Array<DesktopIcon> {
       appName: "AppBlog",
       title: "Blog",
       component: <AppBlog />,
+    },
+    {
+      iconName: "app-other.png",
+      appName: "AppCreative",
+      title: "Creative",
+      component: <AppCreative />,
     },
     {
       iconName: "terminal.png",

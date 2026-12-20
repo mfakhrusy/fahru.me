@@ -13,7 +13,27 @@ import {
   SetActiveDesktopAppAction,
 } from "@/store/desktop";
 
+type Site = {
+  title: string;
+  intro?: { heading: string; action: string };
+  url: string;
+};
+
 export function AppBlog() {
+  return (
+    <SiteWindow
+      title="Blog"
+      intro={{ heading: "My Blog", action: "Read Here" }}
+      url="https://blog.fahru.me"
+    />
+  );
+}
+
+export function AppCreative() {
+  return <SiteWindow title="Creative" url="https://creative.fahru.me" />;
+}
+
+function SiteWindow({ title, intro, url }: Site) {
   const dispatch = useDispatch();
   const shouldRenderContent = useDelayRenderOnTouchDevice({ delayAmount: 150 });
   const [isIntro, setIsIntro] = useState(true);
@@ -24,22 +44,29 @@ export function AppBlog() {
   const onClose = () => setActiveDesktopApp("DesktopMainView");
 
   return (
-    <AppLayout title="Blog" onClose={onClose} noPadding>
+    <AppLayout title={title} onClose={onClose} noPadding>
       {shouldRenderContent && (
         <Flex pos="relative" w="100%">
-          <MainView />
-          {isIntro ? <IntroView hideIntro={() => setIsIntro(false)} /> : null}
+          <MainView title={title} url={url} />
+          {intro && isIntro ? (
+            <IntroView
+              {...intro}
+              url={url}
+              hideIntro={() => setIsIntro(false)}
+            />
+          ) : null}
         </Flex>
       )}
     </AppLayout>
   );
 }
 
-type IntroViewProps = {
+type IntroViewProps = NonNullable<Site["intro"]> & {
+  url: string;
   hideIntro: () => void;
 };
 
-function IntroView({ hideIntro }: IntroViewProps) {
+function IntroView({ heading, action, url, hideIntro }: IntroViewProps) {
   const isFullScreen = useSelector<RootState, boolean>(
     (state) => state.desktop.isActiveAppFullScreen,
   );
@@ -66,7 +93,7 @@ function IntroView({ hideIntro }: IntroViewProps) {
       alignItems="center"
     >
       <Heading fontSize="2xl" color="gray.600" mb={8}>
-        My Blog
+        {heading}
       </Heading>
       <Flex>
         <Button
@@ -74,14 +101,14 @@ function IntroView({ hideIntro }: IntroViewProps) {
           w={isTouchDevice ? "150px" : "180px"}
           mr={4}
         >
-          Read Here
+          {action}
         </Button>
         <Button
           as="a"
           w="180px"
           display="flex"
           alignItems="center"
-          href="https://blog.fahru.me"
+          href={url}
           target="_blank"
         >
           <Text as="span" mr={2}>
@@ -94,7 +121,7 @@ function IntroView({ hideIntro }: IntroViewProps) {
   );
 }
 
-function MainView() {
+function MainView({ title, url }: Pick<Site, "title" | "url">) {
   const isFullScreen = useSelector<RootState, boolean>(
     (state) => state.desktop.isActiveAppFullScreen,
   );
@@ -114,8 +141,8 @@ function MainView() {
         width: "100%",
         height,
       }}
-      src="https://blog.fahru.me"
-      title="blog"
+      src={url}
+      title={title.toLowerCase()}
     />
   );
 }

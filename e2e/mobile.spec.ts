@@ -44,7 +44,9 @@ for (const [icon, , content] of APPS) {
     await desktopIcon(page, icon).tap();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
-    if (content) {
+    if (icon === "Creative") {
+      await expect(dialog.getByTitle("creative")).toBeVisible();
+    } else if (content) {
       await expect(dialog.getByText(content).first()).toBeVisible();
     } else {
       await expect(terminalOutput(dialog)).toBeVisible();
