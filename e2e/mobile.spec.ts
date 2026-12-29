@@ -45,7 +45,9 @@ for (const [icon, , content] of APPS) {
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
     if (icon === "Creative") {
-      await expect(dialog.getByTitle("creative")).toBeVisible();
+      const gallery = dialog.locator('iframe[title="creative"]');
+      await expect(gallery).toBeVisible();
+      await expect(gallery).toHaveAttribute("src", "https://creative.fahru.me");
     } else if (content) {
       await expect(dialog.getByText(content).first()).toBeVisible();
     } else {
