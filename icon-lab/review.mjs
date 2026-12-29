@@ -13,11 +13,11 @@ let assets = {};
 for (const [dir, folder] of [
   ["moka", "../public/icons"],
   ["sets", "public/sets"],
-  ["slate", "public/slate"],
+  ["slate", "../public/icons/slate"],
   ["petal", "public/petal"],
 ])
   for (let f of fs
-    .readdirSync(folder, { recursive: true })
+    .readdirSync(folder, { recursive: dir !== "moka" })
     .filter((f) => f.match(/\.(png|svg)$/)))
     assets[dir + "/" + f.replaceAll("\\", "/")] =
       "data:image/" +

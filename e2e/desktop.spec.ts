@@ -32,7 +32,9 @@ test("renders all icons with loaded images and the wallpaper", async ({
     );
     const urls = Array.from(
       new Set(
-        bgs.filter((b) => b.includes("/icons/")).map((b) => b.slice(5, -2)),
+        bgs
+          .filter((b) => b.includes("/icons/slate/"))
+          .map((b) => b.slice(5, -2)),
       ),
     );
     return {

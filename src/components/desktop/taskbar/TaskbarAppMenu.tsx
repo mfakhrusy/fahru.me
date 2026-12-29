@@ -122,7 +122,12 @@ export function TaskbarAppMenu() {
           onClick={() => setModal("shutdownModal")}
           alignItems="center"
         >
-          <Image src="/icons/shutdown.png" w="30px" h="30px" alt="Shutdown" />
+          <Image
+            src="/icons/slate/shutdown.svg"
+            w="30px"
+            h="30px"
+            alt="Shutdown"
+          />
           <Box w={2} />
           <Text userSelect="none">Shutdown</Text>
         </Flex>
@@ -135,7 +140,12 @@ export function TaskbarAppMenu() {
           onClick={() => setModal("rebootModal")}
           alignItems="center"
         >
-          <Image src="/icons/restart.png" w="30px" h="30px" alt="Restart" />
+          <Image
+            src="/icons/slate/restart.svg"
+            w="30px"
+            h="30px"
+            alt="Restart"
+          />
           <Box w={2} />
           <Text userSelect="none">Reboot</Text>
         </Flex>

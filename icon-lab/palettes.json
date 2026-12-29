@@ -1,1 +1,8 @@
-{"Original": ["ff7799", "64b4ff", "53e6c2", "ffc058", "b199ff"], "Sonora": ["f67956", "5996a2", "a5c375", "ffc04f", "c07758"], "Lagoon": ["42b4be", "5288ff", "36dcc3", "bde876", "8896ec"], "Sakura": ["f34c86", "b586d2", "ff99bb", "ffc3a0", "db639e"], "Graphite": ["b6bdc9", "8696ae", "a1b2bc", "d9dce1", "9291a7"], "Aurora": ["ff58cb", "49ceff", "63ff9c", "eaff54", "ac79ff"]}
+{
+  "Original": ["ff7799", "64b4ff", "53e6c2", "ffc058", "b199ff"],
+  "Sonora": ["f67956", "5996a2", "a5c375", "ffc04f", "c07758"],
+  "Lagoon": ["42b4be", "5288ff", "36dcc3", "bde876", "8896ec"],
+  "Sakura": ["f34c86", "b586d2", "ff99bb", "ffc3a0", "db639e"],
+  "Graphite": ["b6bdc9", "8696ae", "a1b2bc", "d9dce1", "9291a7"],
+  "Aurora": ["ff58cb", "49ceff", "63ff9c", "eaff54", "ac79ff"]
+}

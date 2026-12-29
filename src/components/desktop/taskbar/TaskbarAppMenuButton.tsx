@@ -31,7 +31,7 @@ export function TaskbarAppMenuButton() {
         bgColor={taskbarMenu === "AppMenu" ? "debian.600" : "debian.500"}
       >
         <Image
-          src="/icons/app-other.png"
+          src="/icons/slate/launcher.svg"
           w="2.18rem"
           h="1.55rem"
           pr={2}

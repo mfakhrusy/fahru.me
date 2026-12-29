@@ -29,9 +29,7 @@ Available on github:
 
 ## **Icons**
 
-[Moka Icons](https://snwh.org/moka) by [Sam Hewitt](https://samuelhewitt.com) | Update 2026: The project had been discontinued!
-
-licensed under [CC-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/) <ExternalLinkIcon />
+[Slate icons](https://github.com/mfakhrusy/fahru.me/tree/main/public/icons/slate) <ExternalLinkIcon />
 
 <br />
 

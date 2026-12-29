@@ -35,31 +35,31 @@ type DesktopIcon = {
 export function makeMarkdownBasedApps(): Array<DesktopIcon> {
   return [
     {
-      iconName: "config-users.png",
+      iconName: "slate/profile.svg",
       appName: "AppAboutMe",
       title: "About Me",
       component: <AppAboutMe />,
     },
     {
-      iconName: "info.png",
+      iconName: "slate/site.svg",
       appName: "AppAboutSite",
       title: "About Site",
       component: <AppAboutSite />,
     },
     {
-      iconName: "email.png",
+      iconName: "slate/mail.svg",
       appName: "AppContacts",
       title: "Contacts",
       component: <AppContacts />,
     },
     {
-      iconName: "education.png",
+      iconName: "slate/education.svg",
       appName: "AppEducation",
       title: "Education",
       component: <AppEducation />,
     },
     {
-      iconName: "resume.png",
+      iconName: "slate/work.svg",
       appName: "AppWorkHistory",
       title: "Work History",
       component: <AppWorkHistory />,
@@ -84,25 +84,25 @@ export function makeMarkdownBasedApps(): Array<DesktopIcon> {
 export function makeLocalApps(): Array<DesktopIcon> {
   return [
     {
-      iconName: "games.png",
+      iconName: "slate/projects.svg",
       appName: "AppProjects",
       title: "Hobby Projects",
       component: <AppProjects />,
     },
     {
-      iconName: "book.png",
+      iconName: "slate/blog.svg",
       appName: "AppBlog",
       title: "Blog",
       component: <AppBlog />,
     },
     {
-      iconName: "app-other.png",
+      iconName: "slate/creative.svg",
       appName: "AppCreative",
       title: "Creative",
       component: <AppCreative />,
     },
     {
-      iconName: "terminal.png",
+      iconName: "slate/terminal.svg",
       appName: "AppTerminal",
       title: "Terminal",
       component: <AppTerminal />,
