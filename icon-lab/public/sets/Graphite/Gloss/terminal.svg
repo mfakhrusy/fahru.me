@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="lilac" x2="0" y2="1"><stop stop-color="#c8c8d3"/><stop offset=".64" stop-color="#9291a7"/><stop offset="1" stop-color="#707082"/></linearGradient>
+<linearGradient id="milk" x2="0" y2="1"><stop stop-color="#fafafa"/><stop offset=".64" stop-color="#f6f6f5"/><stop offset="1" stop-color="#b4b4b7"/></linearGradient>
+<linearGradient id="ink" x2="0" y2="1"><stop stop-color="#939498"/><stop offset=".64" stop-color="#272932"/><stop offset="1" stop-color="#1b1c22"/></linearGradient>
+</defs>
+<ellipse cx="32" cy="58" rx="22" ry="3" fill="#140d32" opacity=".28"/>
+<rect x="4" y="9" width="56" height="48" rx="9" fill="#272932"/>
+<rect x="4" y="7" width="56" height="47" rx="9" fill="url(#lilac)"/>
+<rect x="7" y="16" width="50" height="35" rx="6" fill="url(#ink)"/>
+<circle cx="12" cy="12" r="1.8" fill="#272932"/>
+<circle cx="18" cy="12" r="1.8" fill="#272932"/>
+<circle cx="24" cy="12" r="1.8" fill="#272932"/>
+<path fill="none" stroke="#a1b2bc" stroke-width="4" d="M16 26L24 34L16 42M31 42H43"/>
+<g transform="translate(48 25) scale(0.53)"><path fill="url(#milk)" d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10"/>
+</g></svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="rose" x2="0" y2="1"><stop stop-color="#ffcfde"/><stop offset=".64" stop-color="#ff7799"/><stop offset="1" stop-color="#cc426b"/></linearGradient>
+<linearGradient id="milk" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".64" stop-color="#fff2db"/><stop offset="1" stop-color="#d7b9b2"/></linearGradient>
+<linearGradient id="red" x2="0" y2="1"><stop stop-color="#ffb399"/><stop offset=".64" stop-color="#ff635e"/><stop offset="1" stop-color="#c02c59"/></linearGradient>
+</defs>
+<ellipse cx="32" cy="58" rx="22" ry="3" fill="#140d32" opacity=".28"/>
+<rect x="4" y="14" width="56" height="42" rx="9" fill="#b33e5d"/>
+<rect x="4" y="12" width="56" height="41" rx="9" fill="url(#rose)"/>
+<path fill="#da5370" d="M5 19L32 42L59 19Q59 12 52 12H12Q5 12 5 19"/>
+<path fill="url(#milk)" d="M5 18L29 36Q32 39 35 36L59 18Q59 11 51 11H13Q5 11 5 18"/>
+<path fill="none" stroke="#ffc1c2" stroke-width="2" d="M8 49L22 37M56 49L42 37"/>
+<circle cx="32" cy="35" r="9" fill="url(#red)"/>
+<g transform="translate(32 34) scale(0.68)"><path fill="url(#milk)" d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10"/>
+</g></svg>

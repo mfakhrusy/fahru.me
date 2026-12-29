@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="mint" x2="0" y2="1"><stop stop-color="#d2e1ba"/><stop offset=".64" stop-color="#a5c375"/><stop offset="1" stop-color="#879361"/></linearGradient>
+<linearGradient id="milk" x2="0" y2="1"><stop stop-color="#fff6e5"/><stop offset=".64" stop-color="#ffeccb"/><stop offset="1" stop-color="#c4af9b"/></linearGradient>
+<linearGradient id="red" x2="0" y2="1"><stop stop-color="#eea099"/><stop offset=".64" stop-color="#dc4233"/><stop offset="1" stop-color="#ad3b34"/></linearGradient>
+</defs>
+<ellipse cx="32" cy="58" rx="22" ry="3" fill="#140d32" opacity=".28"/>
+<g transform="rotate(-9 32 32)"><rect x="10" y="6" width="44" height="53" rx="7" fill="#848d5e"/>
+<rect x="12" y="45" width="42" height="11" rx="5" fill="url(#milk)"/>
+<rect x="10" y="4" width="44" height="45" rx="6" fill="url(#mint)"/>
+<rect x="16" y="4" width="3" height="45" rx="1" fill="#848d5e"/>
+<rect x="24" y="13" width="24" height="15" rx="3" fill="url(#milk)"/>
+<path fill="none" stroke="#482d36" stroke-width="1.8" d="M29 19H43M29 23H38"/>
+<path fill="url(#red)" d="M36 50V61L41 57L46 61V50Z"/>
+<g transform="translate(42 38) scale(0.65)"><path fill="url(#milk)" d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10"/>
+</g></g></svg>

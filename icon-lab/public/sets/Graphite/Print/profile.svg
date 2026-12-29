@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+
+
+<g transform="rotate(-8 32 32)"><rect x="9" y="10" width="46" height="49" rx="11" stroke="#272932" stroke-width="1.45" fill="#838893"/>
+<rect x="9" y="8" width="46" height="48" rx="11" stroke="#272932" stroke-width="1.45" fill="#b6bdc9"/>
+<rect x="12" y="10" width="40" height="41" rx="8" stroke="#272932" stroke-width="1.45" fill="#f6f6f5"/>
+<rect x="24" y="12" width="16" height="5" rx="3" stroke="#272932" stroke-width="1.45" fill="#272932"/>
+<circle cx="32" cy="28" r="7" stroke="#272932" stroke-width="1.45" fill="#272932"/>
+<path stroke="#272932" stroke-width="1.45" fill="#272932" d="M19 46C19 32 45 32 45 46Z"/>
+<rect x="28" y="4" width="8" height="11" rx="3" stroke="#272932" stroke-width="1.45" fill="#d9dce1"/>
+</g><g transform="translate(51 45) scale(1.1)"><path stroke="#272932" stroke-width="1.45" fill="#d9dce1" d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10"/>
+</g><g transform="translate(56 34) scale(0.45)"><path stroke="#272932" stroke-width="1.45" fill="#f6f6f5" d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10"/>
+</g></svg>

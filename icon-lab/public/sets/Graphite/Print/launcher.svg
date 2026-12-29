@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+
+
+<rect x="7" y="8" width="22" height="22" rx="7" stroke="#272932" stroke-width="1.45" fill="#272932"/>
+<rect x="7" y="6" width="22" height="22" rx="7" stroke="#272932" stroke-width="1.45" fill="#b6bdc9"/>
+<path fill="none" stroke="white" stroke-width="1.4" d="M11 12q1 -3 6 -3"/>
+<rect x="35" y="8" width="22" height="22" rx="7" stroke="#272932" stroke-width="1.45" fill="#272932"/>
+<rect x="35" y="6" width="22" height="22" rx="7" stroke="#272932" stroke-width="1.45" fill="#d9dce1"/>
+<path fill="none" stroke="white" stroke-width="1.4" d="M39 12q1 -3 6 -3"/>
+<rect x="7" y="36" width="22" height="22" rx="7" stroke="#272932" stroke-width="1.45" fill="#272932"/>
+<rect x="7" y="34" width="22" height="22" rx="7" stroke="#272932" stroke-width="1.45" fill="#a1b2bc"/>
+<path fill="none" stroke="white" stroke-width="1.4" d="M11 40q1 -3 6 -3"/>
+<rect x="35" y="36" width="22" height="22" rx="7" stroke="#272932" stroke-width="1.45" fill="#272932"/>
+<rect x="35" y="34" width="22" height="22" rx="7" stroke="#272932" stroke-width="1.45" fill="#9291a7"/>
+<path fill="none" stroke="white" stroke-width="1.4" d="M39 40q1 -3 6 -3"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="blue" x2="0" y2="1"><stop stop-color="#a8c4ff"/><stop offset=".64" stop-color="#5288ff"/><stop offset="1" stop-color="#3d6bc8"/></linearGradient>
+<linearGradient id="lilac" x2="0" y2="1"><stop stop-color="#c4caf6"/><stop offset=".64" stop-color="#8896ec"/><stop offset="1" stop-color="#6275bb"/></linearGradient>
+<linearGradient id="ink" x2="0" y2="1"><stop stop-color="#8896a9"/><stop offset=".64" stop-color="#112e53"/><stop offset="1" stop-color="#0c1f38"/></linearGradient>
+</defs>
+<ellipse cx="32" cy="58" rx="22" ry="3" fill="#140d32" opacity=".28"/>
+<circle cx="32" cy="32" r="27" fill="url(#blue)"/>
+<path fill="none" stroke="#e5fbff" stroke-width="1.8" d="M8 24Q32 30 56 24M8 41Q32 46 56 41M32 6C10 11 10 52 32 58C54 52 54 11 32 6M32 7V57"/>
+<path fill="none" stroke="white" stroke-width="2" d="M14 16Q21 8 31 8"/>
+<circle cx="46" cy="45" r="15" fill="url(#lilac)"/>
+<circle cx="46" cy="44" r="14" fill="url(#ink)"/>
+<circle cx="46" cy="37" r="2.5" fill="white"/>
+<path fill="none" stroke="white" stroke-width="4" d="M43 44H46V52H49M43 52H46"/>
+</svg>

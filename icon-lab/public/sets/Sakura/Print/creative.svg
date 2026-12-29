@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+
+
+<g transform="rotate(-10 32 32)"><rect x="6" y="10" width="45" height="46" rx="7" stroke="#501735" stroke-width="1.45" fill="#a94878"/>
+<rect x="6" y="7" width="45" height="46" rx="6" stroke="#501735" stroke-width="1.45" fill="#fff1f5"/>
+<rect x="10" y="11" width="37" height="35" rx="3" stroke="#501735" stroke-width="1.45" fill="#b586d2"/>
+<circle cx="20" cy="21" r="6" stroke="#501735" stroke-width="1.45" fill="#ffc3a0"/>
+<path stroke="#501735" stroke-width="1.45" fill="#db639e" d="M10 42L24 28L33 37L41 26L47 34V46H10Z"/>
+<path stroke="#501735" stroke-width="1.45" fill="#ff99bb" d="M10 39Q24 29 47 43V46H10Z"/>
+</g><g transform="rotate(30 48 32)"><rect x="43" y="6" width="11" height="39" rx="4" stroke="#501735" stroke-width="1.45" fill="#ffc3a0"/>
+<rect x="43" y="5" width="11" height="10" rx="3" stroke="#501735" stroke-width="1.45" fill="#f34c86"/>
+<rect x="43" y="14" width="11" height="5" rx="1" stroke="#501735" stroke-width="1.45" fill="#fff1f5"/>
+<path stroke="#501735" stroke-width="1.45" fill="#fff1f5" d="M43 44L48.5 58L54 44Z"/>
+<path stroke="#501735" stroke-width="1.45" fill="#501735" d="M46 52L48.5 58L51 52Z"/>
+</g><g transform="translate(37 14) scale(0.7)"><path stroke="#501735" stroke-width="1.45" fill="#fff1f5" d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10"/>
+</g></svg>

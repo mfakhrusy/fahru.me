@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#eceef0"/><stop offset=".64" stop-color="#d9dce1"/><stop offset="1" stop-color="#a0a3a9"/></linearGradient>
+<linearGradient id="lilac" x2="0" y2="1"><stop stop-color="#c8c8d3"/><stop offset=".64" stop-color="#9291a7"/><stop offset="1" stop-color="#707082"/></linearGradient>
+<linearGradient id="milk" x2="0" y2="1"><stop stop-color="#fafafa"/><stop offset=".64" stop-color="#f6f6f5"/><stop offset="1" stop-color="#b4b4b7"/></linearGradient>
+<linearGradient id="ink" x2="0" y2="1"><stop stop-color="#939498"/><stop offset=".64" stop-color="#272932"/><stop offset="1" stop-color="#1b1c22"/></linearGradient>
+</defs>
+<ellipse cx="32" cy="58" rx="22" ry="3" fill="#140d32" opacity=".28"/>
+<rect x="10" y="37" width="44" height="17" rx="5" fill="#272932"/>
+<rect x="11" y="39" width="42" height="11" rx="4" fill="url(#milk)"/>
+<path fill="none" stroke="#abacaf" stroke-width="2" d="M17 45H48"/>
+<path fill="url(#ink)" d="M14 23V37Q32 48 50 37V23"/>
+<path fill="url(#ink)" d="M3 20V24L32 36L61 24V20"/>
+<path fill="url(#lilac)" d="M3 20L32 7L61 20L32 32Z"/>
+<path fill="none" stroke="#d9dce1" stroke-width="3" d="M32 20L55 27V43"/>
+<circle cx="32" cy="20" r="3" fill="url(#gold)"/>
+<path fill="url(#gold)" d="M51 52L53 41H57L60 52Z"/>
+<circle cx="55" cy="41" r="3" fill="url(#gold)"/>
+</svg>
