@@ -16,6 +16,7 @@ export function AppLayoutContent({
     <Flex
       flexDir="column"
       w="100%"
+      flexGrow={noPadding && !isTouchDevice ? 1 : undefined}
       h={isTouchDevice ? "auto" : "unset"}
       minH={isTouchDevice ? "calc(100vh - 57px)" : "unset"}
       pb={noPadding ? 0 : 4}

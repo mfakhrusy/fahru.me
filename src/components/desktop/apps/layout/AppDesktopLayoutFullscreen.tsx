@@ -3,6 +3,7 @@ import type { BackgroundProps } from "@chakra-ui/react";
 import { type PropsWithChildren, useCallback } from "react";
 import { useDispatch } from "react-redux";
 import { AppDesktopLayoutContent } from "@/components/desktop/apps/layout/AppDesktopLayoutContent";
+import height from "@/lib/height";
 import zIndex from "@/lib/zIndex";
 import {
   SetActiveAppFullScreen,
@@ -32,11 +33,11 @@ export function AppDesktopLayoutFullscreen({
 
   return (
     <Flex
-      w="100vw"
-      h="100vh"
-      pos="absolute"
-      top="0"
-      left="33.3%"
+      pos="fixed"
+      top={height.taskbar}
+      bottom="0"
+      left="0"
+      right="0"
       zIndex={zIndex.fullScreenAppWindow}
     >
       <AppDesktopLayoutContent

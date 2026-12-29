@@ -328,6 +328,29 @@ test("creative opens inline without a prompt", async ({ page }) => {
   );
 });
 
+test("fullscreen Creative fills the desktop below its title bar", async ({
+  page,
+}) => {
+  const bar = await openApp(page, "Creative");
+  await bar.locator("svg").first().click();
+  const frame = page.locator('iframe[title="creative"]');
+  await expect(frame).toBeVisible();
+  for (const [width, height] of [
+    [1440, 900],
+    [1024, 540],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await expect(bar).toHaveCSS("width", width + "px");
+    const title = await box(bar);
+    const gallery = await box(frame);
+    expect(gallery.x).toBeCloseTo(0);
+    expect(gallery.y).toBeCloseTo(title.y + title.height);
+    expect(gallery.width).toBeCloseTo(width);
+    expect(gallery.y + gallery.height).toBeCloseTo(height);
+    await expect(frame).toHaveCSS("border-top-width", "0px");
+  }
+});
+
 test("projects: demo image loads and links are correct", async ({ page }) => {
   await openApp(page, "Hobby Projects");
   const img = page.getByAltText("Mathematic Hub: Equation Visualizer");

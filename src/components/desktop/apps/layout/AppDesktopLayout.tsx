@@ -29,6 +29,7 @@ export function AppDesktopLayout({
         title={title}
         bgColor={bgColor}
         onClose={onClose}
+        noPadding={noPadding}
       >
         {children}
       </AppDesktopLayoutFullscreen>

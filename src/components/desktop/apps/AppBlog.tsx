@@ -36,6 +36,10 @@ export function AppCreative() {
 function SiteWindow({ title, intro, url }: Site) {
   const dispatch = useDispatch();
   const shouldRenderContent = useDelayRenderOnTouchDevice({ delayAmount: 150 });
+  const isFullScreen = useSelector(
+    (state: RootState) => state.desktop.isActiveAppFullScreen,
+  );
+  const isTouchDevice = useIsTouchDevice();
   const [isIntro, setIsIntro] = useState(true);
   const setActiveDesktopApp = useCallback<
     (args: App) => SetActiveDesktopAppAction
@@ -46,8 +50,29 @@ function SiteWindow({ title, intro, url }: Site) {
   return (
     <AppLayout title={title} onClose={onClose} noPadding>
       {shouldRenderContent && (
-        <Flex pos="relative" w="100%">
-          <MainView title={title} url={url} />
+        <Flex
+          pos="relative"
+          w="100%"
+          flex={isFullScreen && !isTouchDevice ? "1" : undefined}
+          h={
+            isTouchDevice
+              ? "calc(100vh - 55px)"
+              : isFullScreen
+                ? undefined
+                : "600px"
+          }
+        >
+          <iframe
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              border: 0,
+            }}
+            src={url}
+            title={title.toLowerCase()}
+          />
           {intro && isIntro ? (
             <IntroView
               {...intro}
@@ -67,18 +92,7 @@ type IntroViewProps = NonNullable<Site["intro"]> & {
 };
 
 function IntroView({ heading, action, url, hideIntro }: IntroViewProps) {
-  const isFullScreen = useSelector<RootState, boolean>(
-    (state) => state.desktop.isActiveAppFullScreen,
-  );
-
   const isTouchDevice = useIsTouchDevice();
-
-  let height = "600px";
-  if (isFullScreen) {
-    height = "calc(100vh - 84px)";
-  } else if (isTouchDevice) {
-    height = "calc(100vh - 55px)";
-  }
 
   return (
     <Flex
@@ -87,7 +101,7 @@ function IntroView({ heading, action, url, hideIntro }: IntroViewProps) {
       top="0"
       left="0"
       w="100%"
-      h={height}
+      h="100%"
       flexDir="column"
       justifyContent="center"
       alignItems="center"
@@ -118,31 +132,5 @@ function IntroView({ heading, action, url, hideIntro }: IntroViewProps) {
         </Button>
       </Flex>
     </Flex>
-  );
-}
-
-function MainView({ title, url }: Pick<Site, "title" | "url">) {
-  const isFullScreen = useSelector<RootState, boolean>(
-    (state) => state.desktop.isActiveAppFullScreen,
-  );
-
-  const isTouchDevice = useIsTouchDevice();
-
-  let height = "600px";
-  if (isFullScreen) {
-    height = "calc(100vh - 84px)";
-  } else if (isTouchDevice) {
-    height = "calc(100vh - 55px)";
-  }
-
-  return (
-    <iframe
-      style={{
-        width: "100%",
-        height,
-      }}
-      src={url}
-      title={title.toLowerCase()}
-    />
   );
 }

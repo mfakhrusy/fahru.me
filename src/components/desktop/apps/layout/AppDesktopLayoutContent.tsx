@@ -29,7 +29,7 @@ export function AppDesktopLayoutContent({
       w="100%"
       h={isFullScreen ? "100%" : "726px"}
       flexDir="column"
-      pb={isFullScreen ? "2.1rem" : 4}
+      pb={isFullScreen ? 0 : 4}
     >
       <Flex
         position="relative"
@@ -98,8 +98,8 @@ export function AppDesktopLayoutContent({
         p={noPadding ? 0 : 4}
         overflowY="auto"
         flexDir="column"
-        h={isFullScreen ? "100%" : "unset"}
-        minH="500px"
+        flex={isFullScreen ? "1" : undefined}
+        minH={isFullScreen ? 0 : "500px"}
         cursor="default"
       >
         {children}
