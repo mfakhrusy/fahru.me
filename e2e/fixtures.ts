@@ -67,7 +67,6 @@ export const PROMPT = /guest@fakhrusy\.com ~\$/;
 
 /** [desktop icon title, window title, text expected inside the window] */
 export const APPS: Array<[string, string, string | null]> = [
-  ["Hobby Projects", "Hobby Projects", "Mathematic Hub: Equation Visualizer"],
   ["Blog", "Blog", "My Blog"],
   ["Creative", "Creative", null],
   ["Terminal", "Terminal", null],

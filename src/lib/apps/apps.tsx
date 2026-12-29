@@ -3,7 +3,7 @@ import { AppAboutSite } from "@/components/desktop/apps/AppAboutSite";
 import { AppBlog, AppCreative } from "@/components/desktop/apps/AppBlog";
 import { AppContacts } from "@/components/desktop/apps/AppContacts";
 import { AppEducation } from "@/components/desktop/apps/AppEducation";
-import { AppProjects } from "@/components/desktop/apps/AppProjects";
+// import { AppProjects } from "@/components/desktop/apps/AppProjects";
 import { AppTerminal } from "@/components/desktop/apps/AppTerminal";
 // import { AppTodo } from "@/components/desktop/apps/AppTodo";
 import { AppWorkHistory } from "@/components/desktop/apps/AppWorkHistory";
@@ -83,12 +83,13 @@ export function makeMarkdownBasedApps(): Array<DesktopIcon> {
 
 export function makeLocalApps(): Array<DesktopIcon> {
   return [
-    {
-      iconName: "slate/projects.svg",
-      appName: "AppProjects",
-      title: "Hobby Projects",
-      component: <AppProjects />,
-    },
+    // Hobby Projects is temporarily hidden.
+    // {
+    //   iconName: "slate/projects.svg",
+    //   appName: "AppProjects",
+    //   title: "Hobby Projects",
+    //   component: <AppProjects />,
+    // },
     {
       iconName: "slate/blog.svg",
       appName: "AppBlog",

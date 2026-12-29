@@ -114,7 +114,6 @@ export function Collection() {
 
 // Match DesktopDragArea: local apps first, then markdown apps.
 const shortcuts = [
-  "projects",
   "blog",
   "creative",
   "terminal",

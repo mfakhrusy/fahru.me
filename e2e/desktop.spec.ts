@@ -351,7 +351,18 @@ test("fullscreen Creative fills the desktop below its title bar", async ({
   }
 });
 
-test("projects: demo image loads and links are correct", async ({ page }) => {
+test("Hobby Projects is hidden from the desktop and Applications menu", async ({
+  page,
+}) => {
+  await openAppMenu(page);
+  await expect(page.getByText("Hobby Projects", { exact: true })).toHaveCount(
+    0,
+  );
+});
+
+test.skip("projects: demo image loads and links are correct", async ({
+  page,
+}) => {
   await openApp(page, "Hobby Projects");
   const img = page.getByAltText("Mathematic Hub: Equation Visualizer");
   await expect

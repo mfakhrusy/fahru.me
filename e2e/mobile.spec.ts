@@ -33,6 +33,9 @@ test("home terminal works and startx opens the touch desktop", async ({
 test("touch desktop has no taskbar", async ({ page }) => {
   await page.goto("/desktop");
   await expect(desktopIcon(page, "About Me")).toBeVisible();
+  await expect(page.getByText("Hobby Projects", { exact: true })).toHaveCount(
+    0,
+  );
   await expect(page.getByText("Applications", { exact: true })).toHaveCount(0);
 });
 
