@@ -125,6 +125,22 @@ const shortcuts = [
   "work",
 ];
 
+function icon(name, size, theme) {
+  const path =
+    theme === "Moka"
+      ? "moka/" + old[apps.indexOf(name)] + ".png"
+      : theme.toLowerCase() + "/" + name + ".svg";
+  return (
+    <img
+      src={asset(path)}
+      width={size}
+      height={size}
+      alt=""
+      draggable={false}
+    />
+  );
+}
+
 export function OnDesktop() {
   const [selected, select] = React.useState(null);
   const [open, toggle] = React.useState(false);
@@ -138,21 +154,6 @@ export function OnDesktop() {
     toggle(false);
     select(null);
   }
-  function icon(name, size) {
-    const path =
-      theme === "Moka"
-        ? "moka/" + old[apps.indexOf(name)] + ".png"
-        : theme.toLowerCase() + "/" + name + ".svg";
-    return (
-      <img
-        src={asset(path)}
-        width={size}
-        height={size}
-        alt=""
-        draggable={false}
-      />
-    );
-  }
   function shortcut(name, menu = false) {
     return (
       <button
@@ -165,7 +166,7 @@ export function OnDesktop() {
           toggle(false);
         }}
       >
-        {icon(name, menu ? 30 : 70)}
+        {icon(name, menu ? 30 : 70, theme)}
         {labels[apps.indexOf(name)]}
       </button>
     );
@@ -208,7 +209,7 @@ export function OnDesktop() {
             select(null);
           }}
         >
-          {icon("launcher", 25)}Applications
+          {icon("launcher", 25, theme)}Applications
         </button>
         <select
           aria-label="Icon theme"
@@ -259,6 +260,108 @@ export function OnDesktop() {
           </footer>
         </aside>
       )}
+    </main>
+  );
+}
+
+const screens = [
+  [320, 568],
+  [360, 800],
+  [390, 844],
+  [430, 932],
+  [768, 1024],
+];
+
+export function OnMobile() {
+  const [preset, changePreset] = React.useState(2);
+  const [rotated, rotate] = React.useState(false);
+  const [theme, switchTheme] = React.useState("Slate");
+  const [selected, select] = React.useState(null);
+  const [w, h] = screens[preset];
+  const [width, height] = rotated ? [h, w] : [w, h];
+  const canvas = React.useRef(null);
+  const [scale, fit] = React.useState(1);
+  React.useLayoutEffect(() => {
+    const observer = new ResizeObserver(([{ contentRect: box }]) => {
+      fit(Math.min(1, box.width / width, box.height / height));
+    });
+    observer.observe(canvas.current);
+    return () => observer.disconnect();
+  }, [width, height]);
+
+  return (
+    <main className="slate-mobile">
+      <style>{`
+ .slate-mobile{display:flex;flex-direction:column;height:100dvh;background:#202933;color:#fff;font:14px/1.5 system-ui,sans-serif}
+ .slate-mobile header{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px;background:#19222c}
+ .slate-mobile header :is(button,select){font:inherit;color:inherit;background:#344555;border:1px solid #617484;border-radius:5px;padding:6px;cursor:pointer}
+ .slate-mobile .stage{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;margin:12px}
+ .slate-mobile .phone{display:flex;overflow:hidden;background:aliceblue center no-repeat;transform-origin:top left;user-select:none}
+ .slate-mobile .touch-apps{display:flex;flex-wrap:wrap;height:30%}
+ .slate-mobile .touch-apps button{display:flex;flex-direction:column;align-items:center;min-width:80px;height:100px;border:0;background:transparent;padding:0;color:white;font:600 12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;border-radius:8px;touch-action:manipulation}
+ .slate-mobile .touch-apps button[aria-pressed=true]{background:#0005}
+ .slate-mobile .touch-apps img{margin:5px;flex:none}
+ .slate-mobile .touch-apps span{text-align:center;width:100%;text-shadow:1px 1px 1px black}
+ `}</style>
+      <header>
+        <select
+          aria-label="Screen size"
+          value={preset}
+          onChange={(e) => changePreset(Number(e.target.value))}
+        >
+          {screens.map(([x, y], i) => (
+            <option key={x} value={i}>
+              {rotated ? y : x} × {rotated ? x : y}
+            </option>
+          ))}
+        </select>
+        <button type="button" onClick={() => rotate(!rotated)}>
+          Rotate
+        </button>
+        <select
+          aria-label="Mobile icon theme"
+          value={theme}
+          onChange={(e) => switchTheme(e.target.value)}
+        >
+          {["Slate", "Moka", "Petal"].map((x) => (
+            <option key={x}>{x}</option>
+          ))}
+        </select>
+        <output aria-label="Preview scale">{Math.round(scale * 100)}%</output>
+      </header>
+      <div className="stage" ref={canvas}>
+        <div style={{ width: width * scale, height: height * scale }}>
+          <section
+            aria-label="Touch desktop"
+            className="phone"
+            style={{
+              width,
+              height,
+              transform: "scale(" + scale + ")",
+              backgroundImage:
+                'url("' + asset("wallpapers/debian-uwu.png") + '")',
+            }}
+            onClick={() => select(null)}
+          >
+            <div className="touch-apps">
+              {shortcuts.map((name) => (
+                <button
+                  type="button"
+                  key={name}
+                  aria-pressed={selected === name}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    select(selected === name ? null : name);
+                  }}
+                >
+                  {icon(name, 70, theme)}
+                  <span>{labels[apps.indexOf(name)]}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+        </div>
+      </div>
     </main>
   );
 }

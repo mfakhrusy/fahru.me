@@ -9,12 +9,19 @@ import {
 import {
   Collection as Slate,
   OnDesktop as SlateDesktop,
+  OnMobile,
 } from "./Slate.stories.jsx";
 function Page() {
   const [i, set] = React.useState(0),
-    Story = [SlateDesktop, Slate, Collection, Compare, MokaVsPetal, OnDesktop][
-      i
-    ];
+    Story = [
+      SlateDesktop,
+      OnMobile,
+      Slate,
+      Collection,
+      Compare,
+      MokaVsPetal,
+      OnDesktop,
+    ][i];
   return (
     <>
       <div
@@ -27,6 +34,7 @@ function Page() {
       >
         {[
           "Slate desktop",
+          "Slate mobile",
           "Slate",
           "Petal",
           "Compare",

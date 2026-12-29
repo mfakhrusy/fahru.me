@@ -2,6 +2,8 @@
 
 Open **Desktop → Slate → On Desktop** to preview the shortcuts against the Debian wallpaper. Use the taskbar selector to switch between Slate, Moka and Petal. Click Applications for menu sizes. This preview only selects icons. It does not launch applications or perform power actions.
 
+Open **Desktop → Slate → On Mobile** for the touch layout without a taskbar. Choose a screen size, rotate it, or switch icon themes. The preview scales to fit the canvas while preserving the selected screen dimensions.
+
 Open **Desktop → Slate → Collection** for the flat, shadow-free [Slate icons](public/slate). Use the dropdowns to compare against Moka or Petal at desktop and menu sizes.
 
 ## Petal
