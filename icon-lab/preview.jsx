@@ -6,10 +6,15 @@ import {
   MokaVsPetal,
   OnDesktop,
 } from "./Icons.stories.jsx";
-import { Collection as Slate } from "./Slate.stories.jsx";
+import {
+  Collection as Slate,
+  OnDesktop as SlateDesktop,
+} from "./Slate.stories.jsx";
 function Page() {
   const [i, set] = React.useState(0),
-    Story = [Slate, Collection, Compare, MokaVsPetal, OnDesktop][i];
+    Story = [SlateDesktop, Slate, Collection, Compare, MokaVsPetal, OnDesktop][
+      i
+    ];
   return (
     <>
       <div
@@ -20,13 +25,29 @@ function Page() {
           borderBottom: "1px solid #373447",
         }}
       >
-        {["Slate", "Petal", "Compare", "Moka vs Petal", "Desktop"].map(
-          (v, j) => (
-            <button key={v} aria-pressed={i === j} onClick={() => set(j)}>
-              {v}
-            </button>
-          ),
-        )}
+        {[
+          "Slate desktop",
+          "Slate",
+          "Petal",
+          "Compare",
+          "Moka vs Petal",
+          "Petal desktop",
+        ].map((v, j) => (
+          <button
+            style={{
+              color: i === j ? "#191722" : "white",
+              background: i === j ? "#ffb6c6" : "transparent",
+              border: 0,
+              padding: 8,
+              cursor: "pointer",
+            }}
+            key={v}
+            aria-pressed={i === j}
+            onClick={() => set(j)}
+          >
+            {v}
+          </button>
+        ))}
       </div>
       <Story />
     </>
