@@ -13,6 +13,8 @@ let assets = {};
 for (const [dir, folder] of [
   ["moka", "../public/icons"],
   ["sets", "public/sets"],
+  ["slate", "public/slate"],
+  ["petal", "public/petal"],
 ])
   for (let f of fs
     .readdirSync(folder, { recursive: true })

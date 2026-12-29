@@ -1,4 +1,8 @@
-# Petal desktop icons
+# Desktop icons
+
+Open **Desktop → Slate → Collection** for the flat, shadow-free [Slate icons](public/slate). Use the dropdowns to compare against Moka or Petal at desktop and menu sizes.
+
+## Petal
 
 Explore all 12 icons in six palettes and four styles. This Storybook is independent of the website build and uses the site's original wallpaper and Moka icons for comparison.
 

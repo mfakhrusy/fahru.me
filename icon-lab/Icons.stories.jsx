@@ -1,53 +1,18 @@
 import React, { useState } from "react";
-const apps = [
-  "profile",
-  "site",
-  "mail",
-  "education",
-  "work",
-  "projects",
-  "blog",
-  "creative",
-  "terminal",
-  "launcher",
-  "restart",
-  "shutdown",
-];
-const labels = [
-  "About Me",
-  "About Site",
-  "Contacts",
-  "Education",
-  "Work History",
-  "Hobby Projects",
-  "Blog",
-  "Creative",
-  "Terminal",
-  "Applications",
-  "Restart",
-  "Shutdown",
-];
-const old = [
-  "config-users",
-  "info",
-  "email",
-  "education",
-  "resume",
-  "games",
-  "book",
-  "app-other",
-  "terminal",
-  "app-other",
-  "restart",
-  "shutdown",
-];
-const asset = (x) => window.assets?.[x] || x;
+import { apps, labels, old, asset } from "./icons.js";
 import palettes from "./palettes.json";
 const schemes = Object.keys(palettes),
   styles = ["Gloss", "Print", "Tile", "Tube"];
 const src = (i, p, s) =>
-  asset(s === "Moka" ? "moka/" + old[i] + ".png" : "sets/" + p + "/" + s + "/" + apps[i] + ".svg");
-export default { title: "Desktop / Petal", parameters: { layout: "fullscreen" } };
+  asset(
+    s === "Moka"
+      ? "moka/" + old[i] + ".png"
+      : "sets/" + p + "/" + s + "/" + apps[i] + ".svg",
+  );
+export default {
+  title: "Desktop / Petal",
+  parameters: { layout: "fullscreen" },
+};
 function Pick({ title, items, value, choose, swatch = false }) {
   return (
     <div className="choices">
@@ -141,8 +106,18 @@ function Review({ mode = "Collection" }) {
             />
           </>
         )}
-        <Pick title="Size" items={[24, 30, 70, 96, 144]} value={size} choose={Z} />
-        <Pick title="Background" items={["Ink", "Paper", "Wallpaper"]} value={bg} choose={B} />
+        <Pick
+          title="Size"
+          items={[24, 30, 70, 96, 144]}
+          value={size}
+          choose={Z}
+        />
+        <Pick
+          title="Background"
+          items={["Ink", "Paper", "Wallpaper"]}
+          value={bg}
+          choose={B}
+        />
         {compare && (
           <span>
             Moka on the left · {p} {s} on the right
@@ -166,7 +141,10 @@ function Review({ mode = "Collection" }) {
           gridTemplateColumns: desktop
             ? "repeat(2," + Math.max(106, size) + "px)"
             : "repeat(auto-fit,minmax(min(100%," +
-              Math.max(compare ? size * 2 + 32 : size + 44, compare ? 210 : 140) +
+              Math.max(
+                compare ? size * 2 + 32 : size + 44,
+                compare ? 210 : 140,
+              ) +
               "px),1fr))",
           gap: desktop ? 14 : 28,
           alignContent: desktop ? "start" : "center",

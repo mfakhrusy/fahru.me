@@ -1,0 +1,43 @@
+export const apps = [
+  "profile",
+  "site",
+  "mail",
+  "education",
+  "work",
+  "projects",
+  "blog",
+  "creative",
+  "terminal",
+  "launcher",
+  "restart",
+  "shutdown",
+];
+export const labels = [
+  "About Me",
+  "About Site",
+  "Contacts",
+  "Education",
+  "Work History",
+  "Hobby Projects",
+  "Blog",
+  "Creative",
+  "Terminal",
+  "Applications",
+  "Restart",
+  "Shutdown",
+];
+export const old = [
+  "config-users",
+  "info",
+  "email",
+  "education",
+  "resume",
+  "games",
+  "book",
+  "app-other",
+  "terminal",
+  "app-other",
+  "restart",
+  "shutdown",
+];
+export const asset = (x) => window.assets?.[x] || x;

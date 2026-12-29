@@ -1,9 +1,15 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import { Collection, Compare, MokaVsPetal, OnDesktop } from "./Icons.stories.jsx";
+import {
+  Collection,
+  Compare,
+  MokaVsPetal,
+  OnDesktop,
+} from "./Icons.stories.jsx";
+import { Collection as Slate } from "./Slate.stories.jsx";
 function Page() {
   const [i, set] = React.useState(0),
-    Story = [Collection, Compare, MokaVsPetal, OnDesktop][i];
+    Story = [Slate, Collection, Compare, MokaVsPetal, OnDesktop][i];
   return (
     <>
       <div
@@ -14,11 +20,13 @@ function Page() {
           borderBottom: "1px solid #373447",
         }}
       >
-        {["Collection", "Compare", "Moka vs Petal", "Desktop"].map((v, j) => (
-          <button key={v} aria-pressed={i === j} onClick={() => set(j)}>
-            {v}
-          </button>
-        ))}
+        {["Slate", "Petal", "Compare", "Moka vs Petal", "Desktop"].map(
+          (v, j) => (
+            <button key={v} aria-pressed={i === j} onClick={() => set(j)}>
+              {v}
+            </button>
+          ),
+        )}
       </div>
       <Story />
     </>
