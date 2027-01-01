@@ -1,5 +1,5 @@
 import React from "react";
-import { ChalkDots } from "./ChalkShot.jsx";
+import { ChalkDots } from "../src/components/shared/ChalkDots";
 import { asset } from "./icons.js";
 
 export default {

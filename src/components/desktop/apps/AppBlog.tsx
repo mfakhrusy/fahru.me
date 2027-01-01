@@ -4,6 +4,7 @@ import { useState, useCallback } from "react";
 import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 import { AppLayout } from "@/components/desktop/apps/layout/AppLayout";
+import { ChalkDots } from "@/components/shared/ChalkDots";
 import type { App } from "@/lib/apps/apps";
 import useDelayRenderOnTouchDevice from "@/lib/useDelayRenderOnTouchDevice";
 import useIsTouchDevice from "@/lib/useIsTouchDevice";
@@ -17,7 +18,7 @@ type Site = {
   title: string;
   intro?: { heading: string; action: string };
   url: string;
-  loadingBackground?: string;
+  loading?: { background: string; indicator: React.ReactNode };
 };
 
 export function AppBlog() {
@@ -38,13 +39,13 @@ export function AppChalkboardCannons() {
   return (
     <SiteWindow
       title="Chalkboard Cannons"
-      loadingBackground="#23292c"
+      loading={{ background: "#23292c", indicator: <ChalkDots /> }}
       url="https://chalkboard-cannons.fahru.me/"
     />
   );
 }
 
-function SiteWindow({ title, intro, url, loadingBackground }: Site) {
+function SiteWindow({ title, intro, url, loading }: Site) {
   const dispatch = useDispatch();
   const shouldRenderContent = useDelayRenderOnTouchDevice({ delayAmount: 150 });
   const isFullScreen = useSelector(
@@ -62,10 +63,10 @@ function SiteWindow({ title, intro, url, loadingBackground }: Site) {
     <AppLayout
       title={title}
       onClose={onClose}
-      bgColor={loadingBackground}
+      bgColor={loading?.background}
       noPadding
     >
-      {shouldRenderContent && (
+      {(shouldRenderContent || loading) && (
         <Flex
           pos="relative"
           w="100%"
@@ -81,7 +82,8 @@ function SiteWindow({ title, intro, url, loadingBackground }: Site) {
           <SiteFrame
             title={title}
             url={url}
-            loadingBackground={loadingBackground}
+            loading={loading}
+            mountFrame={shouldRenderContent}
           />
           {intro && isIntro ? (
             <IntroView
@@ -97,23 +99,37 @@ function SiteWindow({ title, intro, url, loadingBackground }: Site) {
 }
 
 // Keep readiness local to the frame: switching fullscreen remounts it.
-function SiteFrame({ title, url, loadingBackground }: Site) {
-  const [ready, setReady] = useState(!loadingBackground);
+function SiteFrame({
+  title,
+  url,
+  loading,
+  mountFrame,
+}: Site & { mountFrame: boolean }) {
+  const [ready, setReady] = useState(!loading);
   return (
-    <iframe
-      src={url}
-      title={title.toLowerCase()}
-      onLoad={() => setReady(true)}
-      style={{
-        position: "absolute",
-        inset: 0,
-        width: "100%",
-        height: "100%",
-        border: 0,
-        backgroundColor: loadingBackground,
-        visibility: ready ? "visible" : "hidden",
-      }}
-    />
+    <>
+      {!ready && (
+        <div style={{ position: "absolute", inset: 0 }}>
+          {loading?.indicator}
+        </div>
+      )}
+      {mountFrame && (
+        <iframe
+          src={url}
+          title={title.toLowerCase()}
+          onLoad={() => setReady(true)}
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            border: 0,
+            backgroundColor: loading?.background,
+            visibility: ready ? "visible" : "hidden",
+          }}
+        />
+      )}
+    </>
   );
 }
 

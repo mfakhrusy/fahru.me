@@ -324,33 +324,45 @@ test("blog: intro, external link, and inline iframe", async ({ page }) => {
   );
 });
 
-test("Chalkboard Cannons hides the blank frame until the game loads", async ({
+test("Chalkboard Cannons shows chalk dots on launch, maximize and restore", async ({
   page,
 }) => {
-  let release!: () => void;
-  const pending = new Promise<void>((resolve) => {
-    release = resolve;
-  });
-  await page.route("https://chalkboard-cannons.fahru.me/", async (route) => {
-    await pending;
-    await route.fulfill({
-      contentType: "text/html",
-      body: "<main>Game ready</main>",
-    });
-  });
+  const name = "Chalkboard Cannons";
   const game = page.locator('iframe[title="chalkboard cannons"]');
-  try {
-    await openApp(page, "Chalkboard Cannons");
-    await expect(game).toHaveCSS("visibility", "hidden");
-    await expect(game.locator("xpath=ancestor::div[3]")).toHaveCSS(
-      "background-color",
-      "rgb(35, 41, 44)",
+  const loader = page.getByRole("status", {
+    name: "Loading Chalkboard Cannons",
+  });
+  const url = "https://chalkboard-cannons.fahru.me/";
+  for (const action of ["launch", "maximize", "restore"]) {
+    let release!: () => void;
+    const pending = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route(
+      url,
+      async (route) => {
+        await pending;
+        await route.fulfill({
+          contentType: "text/html",
+          body: "<main>Game ready</main>",
+        });
+      },
+      { times: 1 },
     );
-  } finally {
-    release();
+    try {
+      if (action === "launch") await openApp(page, name);
+      else await titleBar(page, name).locator("svg").first().click();
+      await expect(loader).toBeVisible();
+      await expect(loader.locator("svg > g")).toHaveCount(3);
+      await expect(loader).toHaveCSS("background-color", "rgb(35, 41, 44)");
+      await expect(game).toHaveCSS("visibility", "hidden");
+    } finally {
+      release();
+    }
+    await expect(game).toBeVisible();
+    await expect(game.contentFrame().getByText("Game ready")).toBeVisible();
+    await expect(loader).toHaveCount(0);
   }
-  await expect(game).toBeVisible();
-  await expect(game.contentFrame().getByText("Game ready")).toBeVisible();
 });
 
 test("creative opens inline without a prompt", async ({ page }) => {
