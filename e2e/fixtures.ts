@@ -69,6 +69,7 @@ export const PROMPT = /guest@fakhrusy\.com ~\$/;
 export const APPS: Array<[string, string, string | null]> = [
   ["Blog", "Blog", "My Blog"],
   ["Creative", "Creative", null],
+  ["Chalkboard Cannons", "Chalkboard Cannons", null],
   ["Terminal", "Terminal", null],
   ["About Me", "About Me", "Professional Headline"],
   ["About Site", "About Site", "Tech Stack & Libraries"],

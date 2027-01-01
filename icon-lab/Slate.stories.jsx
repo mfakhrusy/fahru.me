@@ -1,5 +1,13 @@
 import React from "react";
-import { apps, labels, old, asset } from "./icons.js";
+import {
+  apps as sharedApps,
+  labels as sharedLabels,
+  old,
+  asset,
+} from "./icons.js";
+
+const apps = [...sharedApps, "cannons"];
+const labels = [...sharedLabels, "Chalkboard Cannons"];
 
 export default {
   title: "Desktop / Slate",
@@ -86,7 +94,7 @@ export function Collection() {
       >
         {apps.map((app, i) => (
           <figure key={app} style={{ margin: 0, textAlign: "center" }}>
-            {reference !== "None" && (
+            {reference !== "None" && app !== "cannons" && (
               <img
                 width={size}
                 height={size}
@@ -116,6 +124,7 @@ export function Collection() {
 const shortcuts = [
   "blog",
   "creative",
+  "cannons",
   "terminal",
   "profile",
   "site",
@@ -126,9 +135,11 @@ const shortcuts = [
 
 function icon(name, size, theme) {
   const path =
-    theme === "Moka"
-      ? "moka/" + old[apps.indexOf(name)] + ".png"
-      : theme.toLowerCase() + "/" + name + ".svg";
+    name === "cannons"
+      ? "slate/cannons.svg"
+      : theme === "Moka"
+        ? "moka/" + old[apps.indexOf(name)] + ".png"
+        : theme.toLowerCase() + "/" + name + ".svg";
   return (
     <img
       src={asset(path)}
@@ -297,7 +308,7 @@ export function OnMobile() {
  .slate-mobile .stage{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;margin:12px}
  .slate-mobile .phone{display:flex;overflow:hidden;background:aliceblue center no-repeat;transform-origin:top left;user-select:none}
  .slate-mobile .touch-apps{display:flex;flex-wrap:wrap;height:30%}
- .slate-mobile .touch-apps button{display:flex;flex-direction:column;align-items:center;min-width:80px;height:100px;border:0;background:transparent;padding:0;color:white;font:600 12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;border-radius:8px;touch-action:manipulation}
+ .slate-mobile .touch-apps button{display:flex;flex-direction:column;align-items:center;min-width:80px;min-height:100px;border:0;background:transparent;padding:0;color:white;font:600 12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;border-radius:8px;touch-action:manipulation}
  .slate-mobile .touch-apps button[aria-pressed=true]{background:#0005}
  .slate-mobile .touch-apps img{margin:5px;flex:none}
  .slate-mobile .touch-apps span{text-align:center;width:100%;text-shadow:1px 1px 1px black}

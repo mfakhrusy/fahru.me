@@ -33,6 +33,15 @@ export function AppCreative() {
   return <SiteWindow title="Creative" url="https://creative.fahru.me" />;
 }
 
+export function AppChalkboardCannons() {
+  return (
+    <SiteWindow
+      title="Chalkboard Cannons"
+      url="https://chalkboard-cannons.fahru.me/"
+    />
+  );
+}
+
 function SiteWindow({ title, intro, url }: Site) {
   const dispatch = useDispatch();
   const shouldRenderContent = useDelayRenderOnTouchDevice({ delayAmount: 150 });

@@ -1,6 +1,10 @@
 import { AppAboutMe } from "@/components/desktop/apps/AppAboutMe";
 import { AppAboutSite } from "@/components/desktop/apps/AppAboutSite";
-import { AppBlog, AppCreative } from "@/components/desktop/apps/AppBlog";
+import {
+  AppBlog,
+  AppChalkboardCannons,
+  AppCreative,
+} from "@/components/desktop/apps/AppBlog";
 import { AppContacts } from "@/components/desktop/apps/AppContacts";
 import { AppEducation } from "@/components/desktop/apps/AppEducation";
 // import { AppProjects } from "@/components/desktop/apps/AppProjects";
@@ -19,6 +23,7 @@ const apps = [
   "AppProjects",
   "AppBlog",
   "AppCreative",
+  "AppChalkboardCannons",
   "AppTodo",
   "AppGuestBook",
 ] as const;
@@ -101,6 +106,12 @@ export function makeLocalApps(): Array<DesktopIcon> {
       appName: "AppCreative",
       title: "Creative",
       component: <AppCreative />,
+    },
+    {
+      iconName: "slate/cannons.svg",
+      appName: "AppChalkboardCannons",
+      title: "Chalkboard Cannons",
+      component: <AppChalkboardCannons />,
     },
     {
       iconName: "slate/terminal.svg",

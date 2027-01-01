@@ -71,6 +71,13 @@ for (const [icon, windowTitle, content] of APPS) {
     await openApp(page, icon, windowTitle);
     if (icon === "Creative") {
       await expect(page.getByTitle("creative")).toBeVisible();
+    } else if (icon === "Chalkboard Cannons") {
+      const game = page.locator('iframe[title="chalkboard cannons"]');
+      await expect(game).toBeVisible();
+      await expect(game).toHaveAttribute(
+        "src",
+        "https://chalkboard-cannons.fahru.me/",
+      );
     } else if (content) {
       await expect(page.getByText(content).first()).toBeVisible();
     } else {

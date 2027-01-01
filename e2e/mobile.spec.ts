@@ -51,6 +51,13 @@ for (const [icon, , content] of APPS) {
       const gallery = dialog.locator('iframe[title="creative"]');
       await expect(gallery).toBeVisible();
       await expect(gallery).toHaveAttribute("src", "https://creative.fahru.me");
+    } else if (icon === "Chalkboard Cannons") {
+      const game = dialog.locator('iframe[title="chalkboard cannons"]');
+      await expect(game).toBeVisible();
+      await expect(game).toHaveAttribute(
+        "src",
+        "https://chalkboard-cannons.fahru.me/",
+      );
     } else if (content) {
       await expect(dialog.getByText(content).first()).toBeVisible();
     } else {

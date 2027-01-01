@@ -11,7 +11,7 @@ type ContainerProps = {
 const Container = styled(motion.div)<ContainerProps>`
   width: ${({ isMobileIcon }) => (isMobileIcon ? "unset" : "70px")};
   min-width: ${({ isMobileIcon }) => (isMobileIcon ? "80px" : "unset")};
-  height: ${({ isMobileIcon }) => (isMobileIcon ? "100px" : "")};
+  min-height: ${({ isMobileIcon }) => (isMobileIcon ? "100px" : "unset")};
   display: flex;
   flex-direction: column;
   align-items: center;
