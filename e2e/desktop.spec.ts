@@ -324,6 +324,35 @@ test("blog: intro, external link, and inline iframe", async ({ page }) => {
   );
 });
 
+test("Chalkboard Cannons hides the blank frame until the game loads", async ({
+  page,
+}) => {
+  let release!: () => void;
+  const pending = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("https://chalkboard-cannons.fahru.me/", async (route) => {
+    await pending;
+    await route.fulfill({
+      contentType: "text/html",
+      body: "<main>Game ready</main>",
+    });
+  });
+  const game = page.locator('iframe[title="chalkboard cannons"]');
+  try {
+    await openApp(page, "Chalkboard Cannons");
+    await expect(game).toHaveCSS("visibility", "hidden");
+    await expect(game.locator("xpath=ancestor::div[3]")).toHaveCSS(
+      "background-color",
+      "rgb(35, 41, 44)",
+    );
+  } finally {
+    release();
+  }
+  await expect(game).toBeVisible();
+  await expect(game.contentFrame().getByText("Game ready")).toBeVisible();
+});
+
 test("creative opens inline without a prompt", async ({ page }) => {
   await openApp(page, "Creative");
   await expect(page.getByRole("link", { name: /Open in New Tab/ })).toHaveCount(

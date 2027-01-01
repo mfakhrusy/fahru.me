@@ -26,7 +26,7 @@ export function AppMobileLayout({
 }: PropsWithChildren<Props>) {
   return (
     <Modal onClose={onClose} isOpen size="full" styleConfig={{ marginTop: 0 }}>
-      <ModalContent overflowY="auto">
+      <ModalContent overflowY="auto" bgColor={bgColor}>
         <Flex
           flexDir="column"
           w="100%"

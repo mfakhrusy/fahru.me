@@ -17,6 +17,7 @@ type Site = {
   title: string;
   intro?: { heading: string; action: string };
   url: string;
+  loadingBackground?: string;
 };
 
 export function AppBlog() {
@@ -37,12 +38,13 @@ export function AppChalkboardCannons() {
   return (
     <SiteWindow
       title="Chalkboard Cannons"
+      loadingBackground="#23292c"
       url="https://chalkboard-cannons.fahru.me/"
     />
   );
 }
 
-function SiteWindow({ title, intro, url }: Site) {
+function SiteWindow({ title, intro, url, loadingBackground }: Site) {
   const dispatch = useDispatch();
   const shouldRenderContent = useDelayRenderOnTouchDevice({ delayAmount: 150 });
   const isFullScreen = useSelector(
@@ -57,7 +59,12 @@ function SiteWindow({ title, intro, url }: Site) {
   const onClose = () => setActiveDesktopApp("DesktopMainView");
 
   return (
-    <AppLayout title={title} onClose={onClose} noPadding>
+    <AppLayout
+      title={title}
+      onClose={onClose}
+      bgColor={loadingBackground}
+      noPadding
+    >
       {shouldRenderContent && (
         <Flex
           pos="relative"
@@ -71,16 +78,10 @@ function SiteWindow({ title, intro, url }: Site) {
                 : "600px"
           }
         >
-          <iframe
-            style={{
-              position: "absolute",
-              inset: 0,
-              width: "100%",
-              height: "100%",
-              border: 0,
-            }}
-            src={url}
-            title={title.toLowerCase()}
+          <SiteFrame
+            title={title}
+            url={url}
+            loadingBackground={loadingBackground}
           />
           {intro && isIntro ? (
             <IntroView
@@ -92,6 +93,27 @@ function SiteWindow({ title, intro, url }: Site) {
         </Flex>
       )}
     </AppLayout>
+  );
+}
+
+// Keep readiness local to the frame: switching fullscreen remounts it.
+function SiteFrame({ title, url, loadingBackground }: Site) {
+  const [ready, setReady] = useState(!loadingBackground);
+  return (
+    <iframe
+      src={url}
+      title={title.toLowerCase()}
+      onLoad={() => setReady(true)}
+      style={{
+        position: "absolute",
+        inset: 0,
+        width: "100%",
+        height: "100%",
+        border: 0,
+        backgroundColor: loadingBackground,
+        visibility: ready ? "visible" : "hidden",
+      }}
+    />
   );
 }
 
