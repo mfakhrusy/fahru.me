@@ -1,5 +1,6 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
+import { Loading } from "./ChalkShot.stories.jsx";
 import {
   Collection,
   Compare,
@@ -15,6 +16,7 @@ function Page() {
   const [i, set] = React.useState(0),
     Story = [
       SlateDesktop,
+      Loading,
       OnMobile,
       Slate,
       Collection,
@@ -34,6 +36,7 @@ function Page() {
       >
         {[
           "Slate desktop",
+          "Cannon loading",
           "Slate mobile",
           "Slate",
           "Petal",
