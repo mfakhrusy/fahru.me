@@ -1,5 +1,5 @@
 import React from "react";
-import { ChalkShot } from "./ChalkShot.jsx";
+import { ChalkDots } from "./ChalkShot.jsx";
 import { asset } from "./icons.js";
 
 export default {
@@ -44,7 +44,7 @@ export function Loading() {
       </nav>
       <section className={full ? "full" : ""}>
         <header>Chalkboard Cannons</header>
-        <ChalkShot key={replay} still={still} />
+        <ChalkDots key={replay} still={still} />
       </section>
     </main>
   );
